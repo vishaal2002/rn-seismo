@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Seismo</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>try{const t=localStorage.getItem('seismo-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header id="bar"></header>
+<div id="shell">
+  <nav id="rail" aria-label="Screens"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

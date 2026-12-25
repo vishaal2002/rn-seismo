@@ -1,0 +1,203 @@
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/banner-dark.png">
+    <img alt="Seismo. See what makes a React Native screen slow, and what each fix would give back." src=".github/images/banner-light.png">
+  </picture>
+</h1>
+
+<p align="center">
+  <img alt="React Native 0.72 or newer" src="https://img.shields.io/badge/React_Native-0.72%2B-15191c?style=flat-square">
+  <img alt="Node.js 22.18 or newer" src="https://img.shields.io/badge/Node.js-22.18%2B-15191c?style=flat-square">
+  <img alt="No runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-15191c?style=flat-square">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-c2381b?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#try-it-in-a-minute">Try it</a> &nbsp;&nbsp;
+  <a href="#set-up">Set up</a> &nbsp;&nbsp;
+  <a href="#what-you-can-do-with-it">Features</a> &nbsp;&nbsp;
+  <a href="#how-far-to-trust-it">Accuracy</a> &nbsp;&nbsp;
+  <a href="docs/INTEGRATION.md">Docs</a>
+</p>
+
+Wrap your app once and open the slow screen a few times. Seismo gives you a short list of fixes, each with the time it would give back. **Switch a fix on and see the screen without the problem, before you write any code.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/fixes-dark.gif">
+  <img alt="Switching on four fixes one by one. The load time counts down from 1.12 seconds to 536 milliseconds and the traces shrink." src=".github/images/fixes-light.gif">
+</picture>
+
+Every line on the ruler is 10 ms of load time. The red ones can come back.
+
+## Did it really get faster?
+
+That is the question Seismo is built around. After making the four changes above, the same screen was recorded again:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/compare-dark.png">
+  <img alt="Predicted: 579 milliseconds given back. Measured: 590 milliseconds." src=".github/images/compare-light.png">
+</picture>
+
+These are real numbers from the app in [`example/`](example/App.tsx), which has four problems planted in it and nothing marked except when the screen is ready. It has fixed server times and ran on a simulator, so expect a wider gap in a real app. The Compare page shows yours.
+
+## Try it in a minute
+
+No app needed. This opens the recording shown above:
+
+```sh
+git clone https://github.com/vishaal2002/rn-seismo.git
+cd rn-seismo
+npm run demo      # then open the printed address
+```
+
+There is nothing to install first.
+
+## Set up
+
+**1. Wrap the app**
+
+```tsx
+import {Seismo, useScreenReady} from 'rn-seismo';
+
+<Seismo navigation={navigationRef}>
+  <NavigationContainer ref={navigationRef}>…</NavigationContainer>
+</Seismo>
+```
+
+**2. Say when a screen is ready**, once per screen you care about: when can the user do what they came for?
+
+```tsx
+useScreenReady('OrderDetail', order != null);
+```
+
+**3. Record**
+
+```sh
+npx seismo serve  # http://localhost:8790
+```
+
+Start a development build, press **Record**, use the app. Emulators and simulators connect by themselves, Android over USB through `adb reverse`, and phones on Wi-Fi through Metro's address. Release builds render your app untouched.
+
+> [!NOTE]
+> The package is not on npm yet. [docs/INTEGRATION.md](docs/INTEGRATION.md) covers installing from a folder, Expo Router and other navigators.
+
+## What you can do with it
+
+### See what one update set off
+
+Every React commit is recorded: which state changed, in which component, everything that rendered because of it, and which part of that produced what was already on screen.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/update-dark.png">
+  <img alt="One state change in OrderDetailScreen rendered 246 components. 241 of them produced what was already there." src=".github/images/update-light.png">
+</picture>
+
+### Ask whether a request matters
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/requests-dark.png">
+  <img align="right" width="340" alt="Holding back GET /banner changed nothing. Holding back GET /suggestions by 300 milliseconds made the screen 317 milliseconds later." src=".github/images/requests-light.png">
+</picture>
+
+A timeline cannot tell you if a screen waits for a request or only happens to overlap with it. So Seismo runs an experiment.
+
+*Test it* re-opens the screen 12 times and holds that request back on a random half of them. If the screen comes later by as much, the load waits for it.
+
+In the example:
+
+- Holding `/suggestions` back by 300 ms made the screen **317 ms later**. The load waits for it.
+- Holding `/banner` back **changed nothing**, so making `/banner` faster would not help.
+
+<br clear="both">
+
+### And the rest
+
+| | |
+|---|---|
+| **Switch a fix on before writing it** | The recorded commits are added up again without the renders that fix would stop, so two fixes for the same problem do not count twice. |
+| **Get the function behind a freeze** | While you record, Hermes is sampled through Metro. Pauses that are not rendering are explained by function name and source line. |
+| **Hand it over** | *Copy as task* puts the evidence, the code and the check for one fix on your clipboard, for a ticket or a coding agent. |
+| **Find out if it worked** | *Compare recordings* puts the prediction next to the result. A change only counts as faster or slower when it is larger than the noise between visits. |
+| **Keep it fast** | In CI: `seismo compare before.json after.json --fail-on-regression` |
+
+## How it works
+
+```mermaid
+flowchart LR
+  app["Your app<br/>development build"] -- "commits, requests,<br/>taps, pauses" --> server["seismo serve<br/>on your machine"]
+  metro["Metro and Hermes"] -- "function samples" --> server
+  server -- live --> dashboard["Dashboard<br/>fixes, what-if, experiments"]
+  dashboard -- "re-open the screen,<br/>hold a request back" --> app
+  server -- "session.json" --> ci["seismo compare<br/>in CI"]
+```
+
+Recordings stay on your machine. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the details.
+
+## How far to trust it
+
+Every number says where it comes from. What was not measured is reported as not measured.
+
+| Label | What it means |
+|---|---|
+| **replayed** | The recorded commits were added up again without the avoidable renders |
+| **sampled** | Hermes was caught inside this function while the app was stuck |
+| **modelled** | Worked out from the recorded request times |
+| **confirmed by experiment** | A request was held back on random visits, and the load followed |
+
+- Component times come from development builds, which are slower than release builds. Read them as shares and rankings, and compare recordings made the same way.
+- A render counts as wasted when state, contexts and prop values were the same. A function prop with a new identity counts as the same value. Look at what the function captures before you memoize it.
+- Reading commits costs time on the JavaScript thread. *Recording quality* shows how much for each recording; in the example it was 3.8% of the render time.
+- It relies on React internals for component detail. If a React release changes them, that detail goes missing and is reported missing.
+
+[docs/METRICS.md](docs/METRICS.md) has every measurement, threshold and assumption.
+
+<details>
+<summary><b>Next to other tools</b></summary>
+
+<br>
+
+| | What it is best at | Seismo adds |
+|---|---|---|
+| React Native DevTools | Looking closely at one recording: flame graph, performance tracks, memory snapshots | Many visits per screen, a ranked list with expected gains, experiments |
+| Rozenite | A platform for DevTools plugins | |
+| react-scan, why-did-you-render | Pointing at unnecessary renders as they happen | What they cost during load, and what is left after a fix |
+| react-render-profile-mcp | Ranking memoization by wasted time, for coding agents | Requests, functions and load time in the same list; what-if; experiments |
+| Flashlight | Frame rate, CPU and memory score of a release build on Android | The cause inside your code |
+| Reassure | Catching render-time regressions in Jest | Measuring on a device, with real requests |
+| Sentry, Firebase Performance | What your users experience | Finding out why, before release |
+
+Use DevTools to look inside a single function or a heap snapshot, and production monitoring to know which screens matter.
+
+</details>
+
+## Commands
+
+```
+seismo serve                      dashboard and connection for the app
+seismo demo                       dashboard with a real recording
+seismo analyze recording.json     report as Markdown or JSON
+seismo compare before.json after.json [--fail-on-regression]
+```
+
+## Requirements
+
+- React Native 0.72 or newer and React 18 or newer. Taps and typing need 0.83. Function names need Hermes and Metro.
+- Node.js 22.18 or newer on your machine. No runtime dependencies.
+
+Tested with the app in `example/`, in development builds on simulators:
+
+| | React Native | React | Worked |
+| --- | --- | --- | --- |
+| React Native CLI, iOS 27 | 0.86.3 | 19.2.3 | All signals, fix list, experiments |
+| React Native CLI, Android 17 | 0.86.3 | 19.2.3 | All signals, fix list, experiments |
+| Expo SDK 58 development build, iOS 27 | 0.88.2 | 19.3.0 | All signals, fix list, experiments |
+
+All three find the same four fixes. Android added a fifth worth 3 ms. Not tested yet: physical devices, Expo on Android, Expo Router, Windows and Linux, and versions other than these.
+
+## More
+
+[Integration](docs/INTEGRATION.md), [metrics](docs/METRICS.md), [architecture](docs/ARCHITECTURE.md), [changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md)
+
+The dashboard bundles [Anime.js](https://animejs.com), [Geist](https://vercel.com/font) and [Phosphor Icons](https://phosphoricons.com). Their licences are in `dashboard/vendor/`.
+
+Released under the [MIT licence](LICENSE).

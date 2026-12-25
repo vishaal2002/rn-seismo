@@ -1,0 +1,66 @@
+{
+  "name": "rn-seismo",
+  "version": "0.2.0",
+  "description": "Find out what makes a React Native screen slow, what each fix would give back, and whether it worked.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vishaal2002/rn-seismo.git"
+  },
+  "homepage": "https://github.com/vishaal2002/rn-seismo#readme",
+  "bugs": "https://github.com/vishaal2002/rn-seismo/issues",
+  "main": "src/index.ts",
+  "react-native": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "react-native": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./core": {
+      "types": "./core/index.d.ts",
+      "default": "./core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "seismo": "cli/seismo.mjs"
+  },
+  "files": [
+    "src",
+    "core",
+    "server",
+    "dashboard",
+    "cli",
+    "android/build.gradle",
+    "android/src",
+    "ios",
+    "rn-seismo.podspec",
+    "react-native.config.js",
+    "example",
+    "examples",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-reporter=spec \"test/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "serve": "node cli/seismo.mjs serve",
+    "demo": "node cli/seismo.mjs demo"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72"
+  },
+  "keywords": [
+    "react-native",
+    "performance",
+    "profiler",
+    "re-render",
+    "frame-drops",
+    "regression"
+  ]
+}

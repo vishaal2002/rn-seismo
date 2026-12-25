@@ -1,0 +1,59 @@
+--- a/example/App.tsx
++++ b/example/App.tsx
+@@ -23,9 +23,7 @@
+   while (performance.now() < end);
+ }
+ 
+-// PLANTED: 90 ms of synchronous work that is not rendering. A freeze only a CPU profile can name.
+ function reconcileInventory(items: Item[]) {
+-  burn(90);
+   return items.reduce((total, item) => total + item.qty * item.price, 0);
+ }
+ 
+@@ -49,7 +47,7 @@
+   );
+ }
+ 
+-// PLANTED: memo is defeated by the inline onToggle its parent passes. About 0.6 ms each, 60 of them.
++// About 0.6 ms each, 60 of them.
+ const ItemRow = memo(function ItemRow({item, onToggle}: {item: Item; onToggle: (id: number) => void}) {
+   burn(0.6);
+   return (
+@@ -66,11 +64,10 @@
+   return <Text>{symbol}{amount}</Text>;
+ }
+ 
+-// PLANTED: renders again on every keystroke with nothing changed. No memo.
+-function OrderSummary({order, total}: {order: Order; total: number}) {
++const OrderSummary = memo(function OrderSummary({order, total}: {order: Order; total: number}) {
+   burn(9);
+   return <Text style={styles.title}>{order.number}: {total}</Text>;
+-}
++});
+ 
+ function OrderDetailScreen({route}: NativeStackScreenProps<Routes, 'OrderDetail'>) {
+   const [order, setOrder] = useState<Order | null>(null);
+@@ -82,12 +79,12 @@
+ 
+   useEffect(() => {
+     const load = async () => {
++      const suggested = get<{titles: string[]}>('/suggestions');
+       const loaded = await get<Order>(`/order/${route.params.id}`);
+       setTotal(reconcileInventory(loaded.items));
+       setOrder(loaded);
+       setCustomer(await get(`/customer/${loaded.customerId}`));
+-      // PLANTED: waits for the customer but does not use it. Could start first.
+-      setSuggestions(await get('/suggestions'));
++      setSuggestions(await suggested);
+     };
+     void load();
+     // Not on the critical path: the screen is ready without it.
+@@ -104,7 +101,7 @@
+       {customer ? <Text>{customer.name}</Text> : null}
+       {order ? <OrderSummary order={order} total={total} /> : <Text>Loading order</Text>}
+       {suggestions ? <Text>{suggestions.titles.join(', ')}</Text> : null}
+-      <View>{order?.items.map(item => <ItemRow key={item.id} item={item} onToggle={() => toggled()} />)}</View>
++      <View>{order?.items.map(item => <ItemRow key={item.id} item={item} onToggle={toggled} />)}</View>
+     </ScrollView>
+   );
+ }

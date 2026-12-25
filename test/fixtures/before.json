@@ -1,0 +1,4624 @@
+{
+ "format": "rnspa-session",
+ "version": 1,
+ "label": "before (synthetic sample)",
+ "createdAt": "2026-01-01T10:00:00.000Z",
+ "app": {
+  "name": "Example Shop (synthetic)",
+  "version": "1.0.0"
+ },
+ "device": {
+  "platform": "android",
+  "osVersion": "15",
+  "model": "Synthetic Device",
+  "emulator": false
+ },
+ "build": "debug",
+ "clock": "performance.now",
+ "memoryStatus": {
+  "status": "available",
+  "source": "HermesInternal.getInstrumentedStats"
+ },
+ "probes": [],
+ "lost": 0,
+ "overheadMs": [
+  0.4,
+  0.5,
+  0.6
+ ],
+ "events": [
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 1000,
+   "from": "recording"
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 1800,
+   "x": 102,
+   "y": 225
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 1827.861445796676,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 1878.1542564864828,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 50.29281068980694,
+   "baseDuration": 65.38065389674902,
+   "startTime": 1827.861445796676
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 1878.1542564864828,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 38.19558084901422,
+   "baseDuration": 45.83469701881706,
+   "startTime": 1827.861445796676
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 1879.1542564864828,
+   "gapMs": 56.156761920601134
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 2294.7505058444663,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 416.5962493579835,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 2300.066176565513,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 421.9119200790301,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 2321.3349376094156,
+   "type": "orders/received",
+   "durationMs": 21.268761043902487
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 2388.865004910212,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 67.5300673007965,
+   "baseDuration": 87.78908749103546,
+   "startTime": 2321.3349376094156
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 2388.865004910212,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 48.97753820158541,
+   "baseDuration": 58.77304584190249,
+   "startTime": 2321.3349376094156
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 2389.865004910212,
+   "gapMs": 73.03463294487446
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 2388.865004910212,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 2388.865004910212,
+   "sinceFocusMs": 561.0035591135361,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 2814.217634020429,
+   "x": 204,
+   "y": 279
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 3000,
+   "windowMs": 2000,
+   "frames": 87,
+   "dropped": 33,
+   "slow": 17,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 3000,
+   "scope": "js-heap",
+   "bytes": 41528033.09814453,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 3000,
+   "scope": "process",
+   "bytes": 246882926.33740234,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 5000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 19.72060597613454,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 5000,
+   "scope": "js-heap",
+   "bytes": 40624561.35839844,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 5000,
+   "scope": "process",
+   "bytes": 245618065.9017578,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 5214.373788332157,
+   "x": 129,
+   "y": 262
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 5238.119495610763,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 5272.510371292327,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 34.39087568156421,
+   "baseDuration": 44.708138386033475,
+   "startTime": 5238.119495610763
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 5272.510371292327,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 12.754196241796016,
+   "baseDuration": 15.30503549015522,
+   "startTime": 5238.119495610763
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 5273.510371292327,
+   "gapMs": 39.77818173132837
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 5657.408791507725,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/9216",
+   "durationMs": 384.89842021539806,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 6016.2280781855625,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/9216/items",
+   "durationMs": 349.92458644658325,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 6337.433434378821,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/9216",
+   "durationMs": 312.96654535643756,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6497.250464780274,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 151.00831707008183,
+   "baseDuration": 196.31081219110638,
+   "startTime": 6346.2421477101925
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6497.250464780274,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 106.75138004869223,
+   "baseDuration": 128.10165605843068,
+   "startTime": 6346.2421477101925
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 6498.250464780274,
+   "gapMs": 156.54023289773613
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6632.445026855189,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 135.1945620749146,
+   "baseDuration": 175.75293069738896,
+   "startTime": 6497.250464780274
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6632.445026855189,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 117.84909286424518,
+   "baseDuration": 141.4189114370942,
+   "startTime": 6497.250464780274
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 6633.445026855189,
+   "gapMs": 140.50361567948013
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6758.605396359805,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 126.16036950461566,
+   "baseDuration": 164.00848035600035,
+   "startTime": 6632.445026855189
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 6758.605396359805,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 127.71885664388536,
+   "baseDuration": 153.26262797266241,
+   "startTime": 6632.445026855189
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 6759.605396359805,
+   "gapMs": 131.9716853040829
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 6758.605396359805,
+   "sinceFocusMs": 1520.4859007490422,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 7000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 16.886850153654816,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 7000,
+   "scope": "js-heap",
+   "bytes": 44675616.35209961,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 7000,
+   "scope": "process",
+   "bytes": 251289542.89293945,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 9000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.731811909377573,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 9000,
+   "scope": "js-heap",
+   "bytes": 45366527.8159668,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 9000,
+   "scope": "process",
+   "bytes": 252256818.94235352,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 9705.840703010206,
+   "x": 128,
+   "y": 253
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 9733.318912219369,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 9737.14844210353,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.829529884159565,
+   "baseDuration": 4.978388849407435,
+   "startTime": 9733.318912219369
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 9737.14844210353,
+   "sinceFocusMs": 3.8295298841603653,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 10847.976593851114,
+   "x": 226,
+   "y": 335
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 10870.238381855657,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 10874.415265481715,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.1768836260586975,
+   "baseDuration": 5.429948713876307,
+   "startTime": 10870.238381855657
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 10874.415265481715,
+   "sinceFocusMs": 4.176883626058043,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 11000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.482804283872245,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 11000,
+   "scope": "js-heap",
+   "bytes": 44924789.513476565,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 11000,
+   "scope": "process",
+   "bytes": 251638385.31886718,
+   "source": "native probe"
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 12195.770335871523,
+   "x": 284,
+   "y": 247
+  },
+  {
+   "screen": "Settings",
+   "kind": "navigation",
+   "at": 12220.949910407682,
+   "from": "Home"
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 12233.379508563672,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 12.429598155990242,
+   "baseDuration": 16.158477602787315,
+   "startTime": 12220.949910407682
+  },
+  {
+   "screen": "Settings",
+   "kind": "request",
+   "at": 12517.78195888864,
+   "method": "GET",
+   "path": "https://api.example.test/api/me/preferences",
+   "durationMs": 284.4024503249675,
+   "status": 200
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 12523.334556959739,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 5.552598071098328,
+   "baseDuration": 7.218377492427827,
+   "startTime": 12517.78195888864
+  },
+  {
+   "screen": "Settings",
+   "kind": "frames",
+   "at": 13000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.558879774715752,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 13000,
+   "scope": "js-heap",
+   "bytes": 45070631.56108399,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 13000,
+   "scope": "process",
+   "bytes": 251842564.18551758,
+   "source": "native probe"
+  },
+  {
+   "screen": "Settings",
+   "kind": "frames",
+   "at": 15000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.68302276786417,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 15000,
+   "scope": "js-heap",
+   "bytes": 44926977.7600586,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 15000,
+   "scope": "process",
+   "bytes": 251641448.86408204,
+   "source": "native probe"
+  },
+  {
+   "screen": "Settings",
+   "kind": "touch",
+   "at": 15226.109042160382,
+   "x": 203,
+   "y": 331
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 15252.45467172906,
+   "from": "Settings"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 15256.50218702689,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.047515297830105,
+   "baseDuration": 5.261769887179137,
+   "startTime": 15252.45467172906
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 15256.50218702689,
+   "sinceFocusMs": 4.047515297830614,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 16530.06209662393,
+   "x": 295,
+   "y": 423
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 16557.001053543056,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 16604.194585964047,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 47.19353242099285,
+   "baseDuration": 61.35159214729071,
+   "startTime": 16557.001053543056
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 16604.194585964047,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 39.29824476897716,
+   "baseDuration": 47.15789372277259,
+   "startTime": 16557.001053543056
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 16605.194585964047,
+   "gapMs": 53.53704970378429
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 17000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 16.220519790798424,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 17000,
+   "scope": "js-heap",
+   "bytes": 43946350.25297852,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 17000,
+   "scope": "process",
+   "bytes": 250268570.3541699,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 17029.405614196847,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 425.211028232798,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 17033.93203931112,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 429.737453347072,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 17057.166759725085,
+   "type": "orders/received",
+   "durationMs": 23.23472041396424
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 17126.287306225768,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 69.12054650068283,
+   "baseDuration": 89.85671045088769,
+   "startTime": 17057.166759725085
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 17126.287306225768,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 53.62990554518998,
+   "baseDuration": 64.35588665422797,
+   "startTime": 17057.166759725085
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 17127.287306225768,
+   "gapMs": 74.42128425013274
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 17126.287306225768,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 17126.287306225768,
+   "sinceFocusMs": 569.2862526827121,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 17537.701328894964,
+   "x": 219,
+   "y": 487
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 19000,
+   "windowMs": 2000,
+   "frames": 86,
+   "dropped": 34,
+   "slow": 17,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 19000,
+   "scope": "js-heap",
+   "bytes": 46303884.94609375,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 19000,
+   "scope": "process",
+   "bytes": 253569118.92453125,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 19932.468935024368,
+   "x": 225,
+   "y": 532
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 19955.303319975643,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 19993.33598071555,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 38.032660739906134,
+   "baseDuration": 49.442458961877975,
+   "startTime": 19955.303319975643
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 19993.33598071555,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 12.019963192194702,
+   "baseDuration": 14.423955830633641,
+   "startTime": 19955.303319975643
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 19994.33598071555,
+   "gapMs": 44.128982216380535
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 20363.866345188715,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/2447",
+   "durationMs": 370.53036447316407,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 20688.95114835652,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/2447/items",
+   "durationMs": 316.3905939284712,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 21000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.097702787537127,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 21000,
+   "scope": "js-heap",
+   "bytes": 45272652.16313477,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 21000,
+   "scope": "process",
+   "bytes": 252125393.02838868,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 21019.979153238855,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/2447",
+   "durationMs": 322.5750398263335,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21183.734204743003,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 155.30105764083564,
+   "baseDuration": 201.89137493308633,
+   "startTime": 21028.43314710217
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21183.734204743003,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 119.68953003510832,
+   "baseDuration": 143.62743604212997,
+   "startTime": 21028.43314710217
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 21184.734204743003,
+   "gapMs": 160.9119312662631
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21326.556863595117,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 142.82265885211527,
+   "baseDuration": 185.66945650774986,
+   "startTime": 21183.734204743003
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21326.556863595117,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 128.51563141420482,
+   "baseDuration": 154.2187576970458,
+   "startTime": 21183.734204743003
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 21327.556863595117,
+   "gapMs": 149.3323027775809
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21456.138168109526,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 129.58130451440812,
+   "baseDuration": 168.45569586873057,
+   "startTime": 21326.556863595117
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 21456.138168109526,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 121.58100421205164,
+   "baseDuration": 145.89720505446195,
+   "startTime": 21326.556863595117
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 21457.138168109526,
+   "gapMs": 135.54919962819667
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 21456.138168109526,
+   "sinceFocusMs": 1500.8348481338835,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 23000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.393515880871565,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 23000,
+   "scope": "js-heap",
+   "bytes": 47123653.10874024,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 23000,
+   "scope": "process",
+   "bytes": 254716794.35223633,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 24474.603103829493,
+   "x": 196,
+   "y": 268
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 24496.62237003766,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 24500.308596695886,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.6862266582250593,
+   "baseDuration": 4.792094655692577,
+   "startTime": 24496.62237003766
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 24500.308596695886,
+   "sinceFocusMs": 3.6862266582247685,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 25000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 17.780270833242685,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 25000,
+   "scope": "js-heap",
+   "bytes": 46894085.58896485,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 25000,
+   "scope": "process",
+   "bytes": 254395399.82455078,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 25563.250961641894,
+   "x": 112,
+   "y": 270
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 25587.68118611781,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 25591.68022184534,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.999035727530718,
+   "baseDuration": 5.198746445789934,
+   "startTime": 25587.68118611781
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 25591.68022184534,
+   "sinceFocusMs": 3.999035727531009,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 26858.59250378324,
+   "x": 174,
+   "y": 344
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 26885.341659577974,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 26935.769317599126,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 50.42765802115203,
+   "baseDuration": 65.55595542749764,
+   "startTime": 26885.341659577974
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 26935.769317599126,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 40.73704188819975,
+   "baseDuration": 48.884450265839696,
+   "startTime": 26885.341659577974
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 26936.769317599126,
+   "gapMs": 56.47084337163717
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 27000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.73813674338162,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 27000,
+   "scope": "js-heap",
+   "bytes": 48326675.857031256,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 27000,
+   "scope": "process",
+   "bytes": 256401026.19984376,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 27376.283192629107,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 440.51387502998114,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 27385.840134088434,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 450.0708164893091,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 27408.233610722626,
+   "type": "orders/received",
+   "durationMs": 22.393476634193213
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 27465.78261800846,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 57.54900728583336,
+   "baseDuration": 74.81370947158338,
+   "startTime": 27408.233610722626
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 27465.78261800846,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 48.907428866177796,
+   "baseDuration": 58.688914639413355,
+   "startTime": 27408.233610722626
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 27466.78261800846,
+   "gapMs": 64.01966077502817
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 27465.78261800846,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 27465.78261800846,
+   "sinceFocusMs": 580.4409584304849,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 27897.210551723743,
+   "x": 255,
+   "y": 372
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 29000,
+   "windowMs": 2000,
+   "frames": 80,
+   "dropped": 40,
+   "slow": 20,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 29000,
+   "scope": "js-heap",
+   "bytes": 47347396.74814454,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 29000,
+   "scope": "process",
+   "bytes": 255030035.44740236,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 30673.547813738136,
+   "x": 266,
+   "y": 362
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 30701.39521159362,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 30735.81366789762,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 34.41845630399883,
+   "baseDuration": 44.743993195198485,
+   "startTime": 30701.39521159362
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 30735.81366789762,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 11.816585830897093,
+   "baseDuration": 14.179902997076512,
+   "startTime": 30701.39521159362
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 30736.81366789762,
+   "gapMs": 40.185982086844746
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 31000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.91707293856889,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 31000,
+   "scope": "js-heap",
+   "bytes": 49658587.78403321,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 31000,
+   "scope": "process",
+   "bytes": 258265702.8976465,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 31096.958498875534,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/5833",
+   "durationMs": 361.14483097791674,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 31476.18711288135,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/5833/items",
+   "durationMs": 371.34994533322754,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 31789.76927032556,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/5833",
+   "durationMs": 305.2026278525591,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 31940.298911185,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 141.70199461169543,
+   "baseDuration": 184.21259299520406,
+   "startTime": 31798.596916573304
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 31940.298911185,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 124.53229032978416,
+   "baseDuration": 149.438748395741,
+   "startTime": 31798.596916573304
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 31941.298911185,
+   "gapMs": 147.2158286323771
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 32086.793854479303,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 146.49494329430163,
+   "baseDuration": 190.44342628259213,
+   "startTime": 31940.298911185
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 32086.793854479303,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 116.85511866733431,
+   "baseDuration": 140.22614240080117,
+   "startTime": 31940.298911185
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 32087.793854479303,
+   "gapMs": 152.65292892165482
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 32238.756412588245,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 151.96255810894073,
+   "baseDuration": 197.55132554162296,
+   "startTime": 32086.793854479303
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 32238.756412588245,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 116.65396489351987,
+   "baseDuration": 139.98475787222384,
+   "startTime": 32086.793854479303
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 32239.756412588245,
+   "gapMs": 157.6679103515297
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 32238.756412588245,
+   "sinceFocusMs": 1537.3612009946264,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 33000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.98428975194693,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 33000,
+   "scope": "js-heap",
+   "bytes": 52062200.08876954,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 33000,
+   "scope": "process",
+   "bytes": 261630760.12427735,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 34943.931424863826,
+   "x": 163,
+   "y": 304
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 34966.3358591741,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 34970.54740198139,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.211542807295919,
+   "baseDuration": 5.475005649484695,
+   "startTime": 34966.3358591741
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 34970.54740198139,
+   "sinceFocusMs": 4.211542807293881,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 35000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.67266729194671,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 35000,
+   "scope": "js-heap",
+   "bytes": 52379056.95986329,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 35000,
+   "scope": "process",
+   "bytes": 262074359.7438086,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 36293.2889780942,
+   "x": 145,
+   "y": 592
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 36316.98453179697,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 36321.02142563449,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.03689383752644,
+   "baseDuration": 5.247961988784373,
+   "startTime": 36316.98453179697
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 36321.02142563449,
+   "sinceFocusMs": 4.036893837524985,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 37000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.66585869966075,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 37000,
+   "scope": "js-heap",
+   "bytes": 52156875.5038086,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 37000,
+   "scope": "process",
+   "bytes": 261763305.70533204,
+   "source": "native probe"
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 37489.65666247891,
+   "x": 245,
+   "y": 449
+  },
+  {
+   "screen": "Settings",
+   "kind": "navigation",
+   "at": 37515.22181157801,
+   "from": "Home"
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 37526.56493279334,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 11.343121215328573,
+   "baseDuration": 14.746057579927145,
+   "startTime": 37515.22181157801
+  },
+  {
+   "screen": "Settings",
+   "kind": "request",
+   "at": 37807.27830998894,
+   "method": "GET",
+   "path": "https://api.example.test/api/me/preferences",
+   "durationMs": 280.71337719559665,
+   "status": 200
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 37812.25742833741,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.97911834847182,
+   "baseDuration": 6.472853853013366,
+   "startTime": 37807.27830998894
+  },
+  {
+   "screen": "Settings",
+   "kind": "frames",
+   "at": 39000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.445426843687894,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 39000,
+   "scope": "js-heap",
+   "bytes": 52185128.255029306,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 39000,
+   "scope": "process",
+   "bytes": 261802859.55704102,
+   "source": "native probe"
+  },
+  {
+   "screen": "Settings",
+   "kind": "touch",
+   "at": 40096.15070499532,
+   "x": 210,
+   "y": 555
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 40123.868903862836,
+   "from": "Settings"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 40127.53606737338,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.6671635105460885,
+   "baseDuration": 4.767312563709915,
+   "startTime": 40123.868903862836
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 40127.53606737338,
+   "sinceFocusMs": 3.667163510544924,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 41000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.214325991645456,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 41000,
+   "scope": "js-heap",
+   "bytes": 50814765.660546884,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 41000,
+   "scope": "process",
+   "bytes": 259884351.92476565,
+   "source": "native probe"
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 41212.84099110149,
+   "x": 282,
+   "y": 543
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 41238.02167284515,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 41290.72136258211,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 52.69968973696231,
+   "baseDuration": 68.50959665805101,
+   "startTime": 41238.02167284515
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 41290.72136258211,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 35.98202686570585,
+   "baseDuration": 43.178432238847016,
+   "startTime": 41238.02167284515
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 41291.72136258211,
+   "gapMs": 58.689787295870474
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 41753.655842453874,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 462.9344798717648,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 41759.72179409832,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 469.00043151620775,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 41782.21259028511,
+   "type": "orders/received",
+   "durationMs": 22.490796186793595
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 41843.65568015652,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 61.443089871406556,
+   "baseDuration": 79.87601683282853,
+   "startTime": 41782.21259028511
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 41843.65568015652,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 57.11143691711128,
+   "baseDuration": 68.53372430053354,
+   "startTime": 41782.21259028511
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 41844.65568015652,
+   "gapMs": 68.11934132441878
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 41843.65568015652,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 41843.65568015652,
+   "sinceFocusMs": 605.6340073113679,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 42276.56363964008,
+   "x": 101,
+   "y": 267
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 43000,
+   "windowMs": 2000,
+   "frames": 88,
+   "dropped": 32,
+   "slow": 16,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 43000,
+   "scope": "js-heap",
+   "bytes": 50171809.363671884,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 43000,
+   "scope": "process",
+   "bytes": 258984213.10914063,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 44565.79915705064,
+   "x": 218,
+   "y": 305
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 44592.56263391508,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 44628.35441727688,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 35.79178336180747,
+   "baseDuration": 46.52931837034971,
+   "startTime": 44592.56263391508
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 44628.35441727688,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 10.725575485602022,
+   "baseDuration": 12.870690582722426,
+   "startTime": 44592.56263391508
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 44629.35441727688,
+   "gapMs": 41.71497950024903
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 44970.2669886106,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/9815",
+   "durationMs": 341.9125713337213,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 45000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.17657348997891,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 45000,
+   "scope": "js-heap",
+   "bytes": 52086904.96791993,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 45000,
+   "scope": "process",
+   "bytes": 261665346.9550879,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 45284.99514242155,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/9815/items",
+   "durationMs": 306.1728429719806,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 45583.68607651105,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/9815",
+   "durationMs": 291.4467351716012,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 45729.54109315259,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 137.88826704882084,
+   "baseDuration": 179.2547471634671,
+   "startTime": 45591.65282610377
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 45729.54109315259,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 121.27489685341716,
+   "baseDuration": 145.52987622410058,
+   "startTime": 45591.65282610377
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 45730.54109315259,
+   "gapMs": 143.41019394285976
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 45878.68947585208,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 149.1483826994896,
+   "baseDuration": 193.89289750933648,
+   "startTime": 45729.54109315259
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 45878.68947585208,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 114.33233127817512,
+   "baseDuration": 137.19879753381014,
+   "startTime": 45729.54109315259
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 45879.68947585208,
+   "gapMs": 155.42463998701422
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 46029.86049486605,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 151.1710190139711,
+   "baseDuration": 196.52232471816242,
+   "startTime": 45878.68947585208
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 46029.86049486605,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 106.66408343240619,
+   "baseDuration": 127.99690011888742,
+   "startTime": 45878.68947585208
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 46030.86049486605,
+   "gapMs": 156.71317010965197
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 46029.86049486605,
+   "sinceFocusMs": 1437.2978609509737,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 47000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 17.991141941025855,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 47000,
+   "scope": "js-heap",
+   "bytes": 56076588.968945324,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 47000,
+   "scope": "process",
+   "bytes": 267250904.55652344,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 49000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 19.223454081919044,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 49000,
+   "scope": "js-heap",
+   "bytes": 55294629.81367189,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 49000,
+   "scope": "process",
+   "bytes": 266156161.73914063,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 49186.232752542026,
+   "x": 121,
+   "y": 595
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 49212.39334408242,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 49216.160798773875,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.767454691454768,
+   "baseDuration": 4.897691098891198,
+   "startTime": 49212.39334408242
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 49216.160798773875,
+   "sinceFocusMs": 3.7674546914568054,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 50421.32712413441,
+   "x": 114,
+   "y": 406
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 50445.886034532225,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 50450.15406557243,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.2680310402065516,
+   "baseDuration": 5.548440352268517,
+   "startTime": 50445.886034532225
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 50450.15406557243,
+   "sinceFocusMs": 4.2680310402065516,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 51000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 16.541185605805367,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 51000,
+   "scope": "js-heap",
+   "bytes": 55599130.41132814,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 51000,
+   "scope": "process",
+   "bytes": 266582462.57585937,
+   "source": "native probe"
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 51552.88785258751,
+   "x": 141,
+   "y": 552
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 51575.072669096066,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 51617.697899845014,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 42.62523074895144,
+   "baseDuration": 55.41279997363687,
+   "startTime": 51575.072669096066
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 51617.697899845014,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 42.015286752581595,
+   "baseDuration": 50.418344103097915,
+   "startTime": 51575.072669096066
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 51618.697899845014,
+   "gapMs": 49.23158799011261
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 52036.058814167,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 418.36091432198884,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 52075.86835640814,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 458.17045656312257,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 52097.90193619154,
+   "type": "orders/received",
+   "durationMs": 22.033579783402384
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 52156.84355964802,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 58.94162345647812,
+   "baseDuration": 76.62411049342155,
+   "startTime": 52097.90193619154
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 52156.84355964802,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 52.22563516095281,
+   "baseDuration": 62.670762193143375,
+   "startTime": 52097.90193619154
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 52157.84355964802,
+   "gapMs": 64.32888993896545
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 52156.84355964802,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 52156.84355964802,
+   "sinceFocusMs": 581.7708905519539,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 52565.98948605649,
+   "x": 244,
+   "y": 538
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 53000,
+   "windowMs": 2000,
+   "frames": 83,
+   "dropped": 37,
+   "slow": 19,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 53000,
+   "scope": "js-heap",
+   "bytes": 54432841.36518556,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 53000,
+   "scope": "process",
+   "bytes": 264949657.91125977,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 55000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 19.513577965926377,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 55000,
+   "scope": "js-heap",
+   "bytes": 54125848.926220715,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 55000,
+   "scope": "process",
+   "bytes": 264519868.496709,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 55130.5127606244,
+   "x": 170,
+   "y": 517
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 55157.454438183566,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 55194.441267341484,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 36.98682915791869,
+   "baseDuration": 48.0828779052943,
+   "startTime": 55157.454438183566
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 55194.441267341484,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 12.787878169342875,
+   "baseDuration": 15.345453803211448,
+   "startTime": 55157.454438183566
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 55195.441267341484,
+   "gapMs": 43.28591673601419
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 55586.990813533695,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/8782",
+   "durationMs": 392.5495461922139,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 55951.11138979922,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/8782/items",
+   "durationMs": 356.48794562630354,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 56272.46506921532,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/8782",
+   "durationMs": 313.5392925683409,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56414.97211531686,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 134.20007843598725,
+   "baseDuration": 174.46010196678344,
+   "startTime": 56280.77203688087
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56414.97211531686,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 112.5618359863758,
+   "baseDuration": 135.07420318365095,
+   "startTime": 56280.77203688087
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 56415.97211531686,
+   "gapMs": 140.19505399800838
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56558.27207677128,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 143.29996145442126,
+   "baseDuration": 186.28994989074766,
+   "startTime": 56414.97211531686
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56558.27207677128,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 125.0449112534523,
+   "baseDuration": 150.05389350414276,
+   "startTime": 56414.97211531686
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 56559.27207677128,
+   "gapMs": 149.19415432229636
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56705.36774725827,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 147.09567048698662,
+   "baseDuration": 191.22437163308263,
+   "startTime": 56558.27207677128
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 56705.36774725827,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 112.55804098248481,
+   "baseDuration": 135.06964917898176,
+   "startTime": 56558.27207677128
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 56706.36774725827,
+   "gapMs": 153.43827282469718
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 56705.36774725827,
+   "sinceFocusMs": 1547.9133090747055,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 57000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 17.220633831527085,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 57000,
+   "scope": "js-heap",
+   "bytes": 58007706.15747072,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 57000,
+   "scope": "process",
+   "bytes": 269954468.620459,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 59000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.13592359125614,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 59000,
+   "scope": "js-heap",
+   "bytes": 57015214.58862306,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 59000,
+   "scope": "process",
+   "bytes": 268564980.42407227,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 59719.410775091375,
+   "x": 232,
+   "y": 451
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 59741.87721549009,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 59745.79928272028,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 3.922067230194807,
+   "baseDuration": 5.098687399253249,
+   "startTime": 59741.87721549009
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 59745.79928272028,
+   "sinceFocusMs": 3.9220672301962622,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 61000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.144812478963285,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 61000,
+   "scope": "js-heap",
+   "bytes": 58863876.61669923,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 61000,
+   "scope": "process",
+   "bytes": 271153107.2633789,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 61074.02963211943,
+   "x": 163,
+   "y": 590
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 61096.407649020635,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 61100.65978855626,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.252139535620809,
+   "baseDuration": 5.527781396307051,
+   "startTime": 61096.407649020635
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 61100.65978855626,
+   "sinceFocusMs": 4.252139535623428,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 62285.27278913544,
+   "x": 145,
+   "y": 397
+  },
+  {
+   "screen": "Settings",
+   "kind": "navigation",
+   "at": 62308.62541909223,
+   "from": "Home"
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 62321.64730472763,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 13.021885635405777,
+   "baseDuration": 16.92845132602751,
+   "startTime": 62308.62541909223
+  },
+  {
+   "screen": "Settings",
+   "kind": "request",
+   "at": 62612.82800561909,
+   "method": "GET",
+   "path": "https://api.example.test/api/me/preferences",
+   "durationMs": 291.180700891465,
+   "status": 200
+  },
+  {
+   "screen": "Settings",
+   "kind": "commit",
+   "at": 62617.869491032725,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 5.0414854136295615,
+   "baseDuration": 6.5539310377184306,
+   "startTime": 62612.82800561909
+  },
+  {
+   "screen": "Settings",
+   "kind": "frames",
+   "at": 63000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.702920329011977,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 63000,
+   "scope": "js-heap",
+   "bytes": 57146859.5251465,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 63000,
+   "scope": "process",
+   "bytes": 268749283.3352051,
+   "source": "native probe"
+  },
+  {
+   "screen": "Settings",
+   "kind": "frames",
+   "at": 65000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 16.826303849089893,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 65000,
+   "scope": "js-heap",
+   "bytes": 56757623.179687515,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Settings",
+   "kind": "memory",
+   "at": 65000,
+   "scope": "process",
+   "bytes": 268204352.45156252,
+   "source": "native probe"
+  },
+  {
+   "screen": "Settings",
+   "kind": "touch",
+   "at": 65384.7247671759,
+   "x": 143,
+   "y": 203
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 65409.6164643857,
+   "from": "Settings"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 65413.77477778145,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.158313395753503,
+   "baseDuration": 5.405807414479553,
+   "startTime": 65409.6164643857
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 65413.77477778145,
+   "sinceFocusMs": 4.158313395753794,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "touch",
+   "at": 66559.6210660825,
+   "x": 207,
+   "y": 576
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 66583.38483289792,
+   "from": "Home"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 66631.97364853068,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 48.58881563276053,
+   "baseDuration": 63.16546032258869,
+   "startTime": 66583.38483289792
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 66631.97364853068,
+   "id": "OrderList.rows",
+   "phase": "mount",
+   "actualDuration": 39.77971189126373,
+   "baseDuration": 47.73565426951647,
+   "startTime": 66583.38483289792
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 66632.97364853068,
+   "gapMs": 54.30089766953141
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 67000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.94500889973715,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 67000,
+   "scope": "js-heap",
+   "bytes": 56997600.15747072,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 67000,
+   "scope": "process",
+   "bytes": 268540320.220459,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 67012.05213627002,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 380.07848773933944,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "request",
+   "at": 67096.50185143786,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders",
+   "durationMs": 464.52820290718233,
+   "status": 200
+  },
+  {
+   "screen": "OrderList",
+   "kind": "dispatch",
+   "at": 67118.36877517423,
+   "type": "orders/received",
+   "durationMs": 21.8669237363711
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 67187.26662192306,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 68.89784674882888,
+   "baseDuration": 89.56720077347755,
+   "startTime": 67118.36877517423
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 67187.26662192306,
+   "id": "OrderList.rows",
+   "phase": "update",
+   "actualDuration": 55.010520486086605,
+   "baseDuration": 66.01262458330392,
+   "startTime": 67118.36877517423
+  },
+  {
+   "screen": "OrderList",
+   "kind": "js-gap",
+   "at": 67188.26662192306,
+   "gapMs": 75.00585768077522
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "render-cause",
+   "at": 67187.26662192306,
+   "component": "OrderRow",
+   "reason": "identity-only",
+   "changed": [
+    {
+     "key": "onPress",
+     "change": "function"
+    },
+    {
+     "key": "style",
+     "change": "identity"
+    }
+   ]
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 67187.26662192306,
+   "sinceFocusMs": 603.8817890251376,
+   "warm": false
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 67613.86721802315,
+   "x": 205,
+   "y": 501
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 69000,
+   "windowMs": 2000,
+   "frames": 84,
+   "dropped": 36,
+   "slow": 18,
+   "worstMs": 120,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 69000,
+   "scope": "js-heap",
+   "bytes": 58508443.50073244,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 69000,
+   "scope": "process",
+   "bytes": 270655500.9010254,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 70208.55667153698,
+   "x": 244,
+   "y": 551
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "navigation",
+   "at": 70235.71246726158,
+   "from": "OrderList"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 70271.13768712594,
+   "id": "screen-tree",
+   "phase": "mount",
+   "actualDuration": 35.42521986436099,
+   "baseDuration": 46.05278582366929,
+   "startTime": 70235.71246726158
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 70271.13768712594,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 12.365043397173284,
+   "baseDuration": 14.83805207660794,
+   "startTime": 70235.71246726158
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 70272.13768712594,
+   "gapMs": 40.92151881385595
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 70696.21425440437,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/3294",
+   "durationMs": 425.0765672784298,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 71000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 18.949213664699347,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 71000,
+   "scope": "js-heap",
+   "bytes": 58973406.183837906,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 71000,
+   "scope": "process",
+   "bytes": 271306448.6573731,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 71019.12301994486,
+   "method": "GET",
+   "path": "https://api.example.test/api/orders/3294/items",
+   "durationMs": 315.7963268306106,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "request",
+   "at": 71355.9116905005,
+   "method": "GET",
+   "path": "https://api.example.test/api/customers/3294",
+   "durationMs": 329.2277403138578,
+   "status": 200
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71497.49721525429,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 134.19409457072615,
+   "baseDuration": 174.452322941944,
+   "startTime": 71363.30312068356
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71497.49721525429,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 125.77541751712562,
+   "baseDuration": 150.93050102055074,
+   "startTime": 71363.30312068356
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 71498.49721525429,
+   "gapMs": 140.4041033890471
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71631.72447435712,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 134.22725910283626,
+   "baseDuration": 174.49543683368714,
+   "startTime": 71497.49721525429
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71631.72447435712,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 108.70555184707045,
+   "baseDuration": 130.44666221648453,
+   "startTime": 71497.49721525429
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 71632.72447435712,
+   "gapMs": 139.9555236210674
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71786.45429763911,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 154.7298232819885,
+   "baseDuration": 201.14877026658505,
+   "startTime": 71631.72447435712
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "commit",
+   "at": 71786.45429763911,
+   "id": "OrderDetail.items",
+   "phase": "mount",
+   "actualDuration": 108.32454190403223,
+   "baseDuration": 129.98945028483868,
+   "startTime": 71631.72447435712
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "js-gap",
+   "at": 71787.45429763911,
+   "gapMs": 160.2275230795145
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "ready",
+   "at": 71786.45429763911,
+   "sinceFocusMs": 1550.741830377534,
+   "warm": false
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "frames",
+   "at": 73000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 19.16936221495271,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 73000,
+   "scope": "js-heap",
+   "bytes": 62283857.995654315,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "memory",
+   "at": 73000,
+   "scope": "process",
+   "bytes": 275941081.193916,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderDetail",
+   "kind": "touch",
+   "at": 74608.7653077018,
+   "x": 101,
+   "y": 591
+  },
+  {
+   "screen": "OrderList",
+   "kind": "navigation",
+   "at": 74633.81224432416,
+   "from": "OrderDetail"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "commit",
+   "at": 74638.26486521363,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.452620889469981,
+   "baseDuration": 5.788407156310975,
+   "startTime": 74633.81224432416
+  },
+  {
+   "screen": "OrderList",
+   "kind": "ready",
+   "at": 74638.26486521363,
+   "sinceFocusMs": 4.452620889467653,
+   "warm": true
+  },
+  {
+   "screen": "OrderList",
+   "kind": "frames",
+   "at": 75000,
+   "windowMs": 2000,
+   "frames": 119,
+   "dropped": 1,
+   "slow": 1,
+   "worstMs": 18.771466231439263,
+   "refreshHz": 60
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 75000,
+   "scope": "js-heap",
+   "bytes": 61193038.13090822,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "memory",
+   "at": 75000,
+   "scope": "process",
+   "bytes": 274413933.3832715,
+   "source": "native probe"
+  },
+  {
+   "screen": "OrderList",
+   "kind": "touch",
+   "at": 75869.64730191379,
+   "x": 173,
+   "y": 465
+  },
+  {
+   "screen": "Home",
+   "kind": "navigation",
+   "at": 75896.23735902607,
+   "from": "OrderList"
+  },
+  {
+   "screen": "Home",
+   "kind": "commit",
+   "at": 75900.27531349464,
+   "id": "screen-tree",
+   "phase": "update",
+   "actualDuration": 4.0379544685781,
+   "baseDuration": 5.24934080915153,
+   "startTime": 75896.23735902607
+  },
+  {
+   "screen": "Home",
+   "kind": "ready",
+   "at": 75900.27531349464,
+   "sinceFocusMs": 4.037954468571115,
+   "warm": true
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 77000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.18965652771294,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 77000,
+   "scope": "js-heap",
+   "bytes": 61174256.45512697,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 77000,
+   "scope": "process",
+   "bytes": 274387639.03717774,
+   "source": "native probe"
+  },
+  {
+   "screen": "Home",
+   "kind": "frames",
+   "at": 79000,
+   "windowMs": 2000,
+   "frames": 120,
+   "dropped": 0,
+   "slow": 0,
+   "worstMs": 17.086194349173457,
+   "refreshHz": 60
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 79000,
+   "scope": "js-heap",
+   "bytes": 60178585.300830096,
+   "source": "HermesInternal.getInstrumentedStats"
+  },
+  {
+   "screen": "Home",
+   "kind": "memory",
+   "at": 79000,
+   "scope": "process",
+   "bytes": 272993699.4211621,
+   "source": "native probe"
+  }
+ ]
+}
