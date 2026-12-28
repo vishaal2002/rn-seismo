@@ -115,7 +115,7 @@ Times the reducer only. Selectors, subscribers and the render that follows are m
 | `bufferSize` | `2000` | Events kept on the device until they are sent. Overwritten ones are counted as *lost*. |
 | `sampleIntervalMs` | `2000` | Interval for memory and native frames. |
 | `jsGapThresholdMs` | `50` | Shortest pause of the JavaScript thread that is recorded. |
-| `redactUrl` | drops query and fragment | `(url) => string`, applied before a URL is stored. |
+| `redactUrl` | drops query, fragment and credentials, and replaces ids in the path | `(url) => string`, applied before a URL is stored. The default keeps the host and cannot recognise plain-word usernames, such as `/users/alice`. Set this if either identifies someone. |
 | `app`, `build` | none | Shown on reports. |
 
 ## Custom probes

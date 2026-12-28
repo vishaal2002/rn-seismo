@@ -40,6 +40,16 @@ That is the question Seismo is built around. After making the four changes above
 
 These are real numbers from the app in [`example/`](example/App.tsx), which has four problems planted in it and nothing marked except when the screen is ready. It has fixed server times and ran on a simulator, so expect a wider gap in a real app. The Compare page shows yours.
 
+## Tried on a real app
+
+Bluesky's Android app, in a release build on a physical phone. Seismo's recordings showed that tapping a post waited for the whole thread screen to render before asking for the replies. Perfetto showed the same order.
+
+| Tap to replies ready | Before | With a prototype fix |
+|---|---|---|
+| Median | 873 ms (14 runs) | 521 ms (11 runs) |
+
+One phone and one account. Reported as [bluesky-social/social-app#12884](https://github.com/bluesky-social/social-app/issues/12884). Release builds record requests, pauses and frames but not component times, so this came from reading the recordings, not from the automatic fix list.
+
 ## Try it in a minute
 
 No app needed. This opens the recording shown above:
@@ -192,7 +202,7 @@ Tested with the app in `example/`, in development builds on simulators:
 | React Native CLI, Android 17 | 0.86.3 | 19.2.3 | All signals, fix list, experiments |
 | Expo SDK 58 development build, iOS 27 | 0.88.2 | 19.3.0 | All signals, fix list, experiments |
 
-All three find the same four fixes. Android added a fifth worth 3 ms. Not tested yet: physical devices, Expo on Android, Expo Router, Windows and Linux, and versions other than these.
+All three find the same four fixes. Android added a fifth worth 3 ms. Also used in one large app, Bluesky (React Native 0.89.1, Expo 59, React 19.3.0), as a release build on an Android 14 phone, where requests, taps, pauses, frames and memory worked. Not tested yet: physical iPhones, Expo Router, Windows and Linux, and versions other than these.
 
 ## More
 

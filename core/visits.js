@@ -121,6 +121,7 @@ export function visitEvents(events, visit) {
  * Splits [start, end] into non-overlapping time by priority: rendering, then
  * other blocked JS, then waiting for the network, then nothing measured.
  * Each millisecond is counted once, so the parts add up to the whole.
+ * `render` is null when no renders were recorded at all (release builds); they are then part of `js`.
  */
 export function partition(events, start, end) {
   const layers = [
@@ -142,5 +143,6 @@ export function partition(events, start, end) {
     const layer = layers.find(([, items]) => items.some(([a, b]) => a <= mid && mid <= b));
     totals[layer ? layer[0] : 'idle'] += points[index + 1] - points[index];
   }
+  if (treeCommits(events).length === 0) totals.render = null;
   return totals;
 }

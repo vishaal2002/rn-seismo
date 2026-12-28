@@ -17,9 +17,46 @@ const ignoredPrefixes = new Set<string>();
 let installed = false;
 let redact: (url: string) => string = defaultRedact;
 
-/** Drops query string and fragment, which often hold tokens or personal data. */
+// Numbered in the order they are first seen, so two ids stay different without either being stored.
+const idLabels = new Map<string, string>();
+
+/**
+ * Path segments that name one user, record or session. A username that is a plain word cannot be
+ * told apart from any other word; apps with those in their paths need their own `redactUrl`.
+ */
+function isIdentifier(segment: string): boolean {
+  const digits = segment.replace(/\D/g, '').length;
+  return (
+    digits === segment.length
+    || /^did:/i.test(segment)
+    || segment.includes('@')
+    || /^eyJ[\w-]+\./.test(segment)
+    || /^[0-9a-f-]{16,}$/i.test(segment)
+    || (digits >= 2 && /^[a-z0-9]{12,}$/i.test(segment))
+    || (digits >= 3 && /^[\w-]{20,}$/.test(segment))
+  );
+}
+
+function hideIdentifier(segment: string): string {
+  let text = segment;
+  try {
+    text = decodeURIComponent(segment);
+  } catch {
+    // Not valid encoding: judge it as written.
+  }
+  if (text === '' || !isIdentifier(text)) return segment;
+  const label = idLabels.get(text) ?? `id-${idLabels.size + 1}`;
+  idLabels.set(text, label);
+  return label;
+}
+
+/**
+ * Drops query string, fragment and any user:password, which often hold tokens or personal data,
+ * and replaces ids in the path with labels. The host is kept.
+ */
 export function defaultRedact(url: string): string {
-  const cut = url.split(/[?#]/)[0] ?? url;
+  const [, origin = '', path = ''] = /^([a-z][\w+.-]*:\/\/[^/?#]*)?([^?#]*)/i.exec(url) ?? [];
+  const cut = origin.replace(/\/\/.*@/, '//') + path.split('/').map(hideIdentifier).join('/');
   return cut.length > 200 ? `${cut.slice(0, 197)}...` : cut;
 }
 

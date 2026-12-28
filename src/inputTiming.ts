@@ -39,7 +39,7 @@ export function noteTouchTarget(event: TouchLike): void {
 }
 
 export function watchInputs(): (() => void) | null {
-  const Observers = (globalThis as {PerformanceObserver?: ObserverClass & {supportedEntryTypes?: readonly string[]}}).PerformanceObserver;
+  const Observers = (globalThis as unknown as {PerformanceObserver?: ObserverClass & {supportedEntryTypes?: readonly string[]}}).PerformanceObserver;
   if (!Observers?.supportedEntryTypes?.includes('event')) return null;
   const observer = new Observers(list => {
     if (!isRecording()) return;

@@ -138,7 +138,7 @@ export type AnalyzerConfig = {
   jsGapThresholdMs?: number;
   /** Start recording without waiting for the dashboard. */
   autoStart?: boolean;
-  /** Turns a request URL into what is stored. Defaults to dropping query and fragment. */
+  /** Turns a request URL into what is stored. Defaults to dropping query and fragment and labelling ids in the path. */
   redactUrl?: (url: string) => string;
   app?: {name: string; version: string};
   build?: 'debug' | 'release' | 'profile';
