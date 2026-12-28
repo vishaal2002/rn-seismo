@@ -237,6 +237,8 @@ export function visitMetrics(visit, all, t, refreshHz) {
   const budget = 1000 / refreshHz;
 
   const tree = treeCommits(events);
+  // Release builds report no renders at all. Then a visit without any was not measured, rather than free.
+  const rendersMeasured = treeCommits(all).length > 0;
   const gaps = ofKind(events, 'js-gap').filter(gap => gap.gapMs >= t.pauseMs);
   const profiles = ofKind(windowed, 'cpu');
   const requests = ofKind(events, 'request');
@@ -270,7 +272,7 @@ export function visitMetrics(visit, all, t, refreshHz) {
       commits: tree.length,
       mounts: tree.filter(commit => commit.phase === 'mount').length,
       updates: tree.filter(commit => commit.phase !== 'mount').length,
-      totalMs: sum(tree.map(commit => commit.actualDuration)),
+      totalMs: rendersMeasured ? sum(tree.map(commit => commit.actualDuration)) : null,
       maxMs: slowestCommit?.actualDuration ?? null,
       overBudget: tree.filter(commit => commit.actualDuration > budget).length,
       slowest: slowestCommit ? {at: slowestCommit.at, actualDuration: slowestCommit.actualDuration, baseDuration: slowestCommit.baseDuration, phase: slowestCommit.phase} : null,

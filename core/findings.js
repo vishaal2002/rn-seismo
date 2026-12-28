@@ -66,6 +66,7 @@ function loadFinding(screen, summary, visits, t) {
   for (const visit of withBreakdown) {
     for (const key of Object.keys(parts)) parts[key] += visit.load.breakdown[key];
   }
+  if (withBreakdown.every(visit => visit.load.breakdown.render == null)) delete parts.render;
   const partsTotal = sum(Object.values(parts));
   const dominant = partsTotal > 0 ? Object.entries(parts).sort((a, b) => b[1] - a[1])[0][0] : null;
   const worst = basis.reduce((top, v) => (!top || v.load.readyMs > top.load.readyMs ? v : top), null);
@@ -75,7 +76,7 @@ function loadFinding(screen, summary, visits, t) {
     `${isEstimate ? 'Estimated' : 'Measured'} cold load p50 ${fmtMs(stats.p50)} over ${plural(stats.n, 'visit')}${stats.p95 != null ? `, p95 ${fmtMs(stats.p95)}` : `, worst ${fmtMs(stats.max)}`}.`,
   ];
   if (partsTotal > 0) {
-    evidence.push(`Across those visits: ${Object.entries(parts).map(([key, value]) => `${BREAKDOWN_LABELS[key]} ${fmtMs(value / withBreakdown.length)} (${Math.round((value / partsTotal) * 100)}%)`).join(', ')} on average.`);
+    evidence.push(`Across those visits: ${Object.entries(parts).map(([key, value]) => `${BREAKDOWN_LABELS[key]} ${fmtMs(value / withBreakdown.length)} (${Math.round((value / partsTotal) * 100)}%)`).join(', ')} on average.${'render' in parts ? '' : ' Rendering was not measured on its own; it counts as blocked JavaScript.'}`);
   }
   if (summary.load.warm.n) evidence.push(`${plural(summary.load.warm.n, 'warm revisit')} (already mounted) excluded.`);
   if (waterfall) evidence.push(`${waterfall.calls} requests ran back to back for ${fmtMs(waterfall.elapsedMs)}; the longest single call was ${fmtMs(waterfall.longestMs)}.`);

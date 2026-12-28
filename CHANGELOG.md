@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Ids in request paths (numbers, UUIDs, DIDs, email addresses, long tokens) are stored as labels such as `id-1`, and any `user:password@` is dropped. Before, only the query string and fragment were. Set `redactUrl` to choose for yourself.
+
+### Fixed
+
+- Recordings without component data, such as those from release builds, reported a render time of 0 ms. It is now *not measured*, in comparisons and in the breakdown of a slow load.
+- Apps with stricter TypeScript settings failed their type check on `src/inputTiming.ts`.
+
 ## 0.2.0
 
 The tool is now called **Seismo** (`rn-seismo`). It no longer asks you to mark what to measure, and it answers a different question: not what was slow, but what each fix would give back.

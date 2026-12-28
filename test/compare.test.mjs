@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 
 import {analyzeSession, compareReports, compareToMarkdown} from '../core/index.js';
-import {nav, ready, session} from './helpers/session.mjs';
+import {commit, gap, nav, ready, session, touch} from './helpers/session.mjs';
 
 const report = name => analyzeSession(JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, import.meta.url), 'utf8')));
 const before = report('before');
@@ -43,4 +43,20 @@ test('markdown output states the verdict and method', () => {
   const text = compareToMarkdown(compareReports(after, before));
   assert.match(text, /significant regression/);
   assert.match(text, /Mann-Whitney/);
+});
+
+test('render time that was never recorded is not measured, not 0 ms', () => {
+  const release = analyzeSession(session([nav(0, 'A'), gap(900, 'A', 400), ready(3000, 'A', 3000)], {build: 'release'}));
+  assert.equal(release.visits[0].render.totalMs, null);
+  assert.equal(release.visits[0].load.breakdown.render, null);
+  assert.ok(!compareToMarkdown(compareReports(release, release), {showUnchanged: true}).includes('Render time per visit'));
+  const slow = release.findings.find(f => f.rule === 'slow-load');
+  assert.match(slow.evidence[1], /Rendering was not measured on its own/);
+  assert.doesNotMatch(slow.evidence[1], /0%\), .*0\.00 ms/);
+});
+
+test('a visit without renders still counts as 0 ms when the recording has renders', () => {
+  const dev = analyzeSession(session([nav(0, 'A'), commit(50, 'A', 20), nav(5000, 'B', 'A'), touch(6000, 'B')]));
+  assert.equal(dev.visits.find(v => v.screen === 'A').render.totalMs, 20);
+  assert.equal(dev.visits.find(v => v.screen === 'B').render.totalMs, 0);
 });

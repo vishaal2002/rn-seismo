@@ -76,7 +76,7 @@ export type Finding = {
 };
 
 export type LoadMetric =
-  | {status: 'measured' | 'estimated' | 'held'; warm: boolean; readyMs: number; tapToReadyMs: number | null; from: number; readyAt: number; fromTap: boolean; breakdown: {render: number; js: number; network: number; idle: number} | null}
+  | {status: 'measured' | 'estimated' | 'held'; warm: boolean; readyMs: number; tapToReadyMs: number | null; from: number; readyAt: number; fromTap: boolean; breakdown: {render: number | null; js: number; network: number; idle: number} | null}
   | {status: 'unobserved' | 'unmarked'};
 
 export type VisitMetrics = {
@@ -89,7 +89,7 @@ export type VisitMetrics = {
   durationMs: number;
   frameBudgetMs: number;
   load: LoadMetric;
-  render: {commits: number; mounts: number; updates: number; totalMs: number; maxMs: number | null; overBudget: number};
+  render: {commits: number; mounts: number; updates: number; totalMs: number | null; maxMs: number | null; overBudget: number};
   js: {gaps: number; worstGapMs: number | null; blockedMs: number; freezeMs: number; explainedMs: number};
   frames: {fps: number; droppedPct: number; worstMs: number | null; frames: number; dropped: number} | null;
   memory: {jsHeap: {growth: number | null; floor: number; peak: number} | null; process: {growth: number | null; floor: number; peak: number} | null};

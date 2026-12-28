@@ -4,7 +4,7 @@ export function requestKey(method: string, url: string): string {
     .replace(/^https?:\/\/[^/]+/, '')
     .split('?')[0]!
     .split('/')
-    .map(part => (/^[0-9a-f]{24}$/i.test(part) || /^\d+$/.test(part) || /^[0-9a-f-]{36}$/i.test(part) ? ':id' : part))
+    .map(part => (/^[0-9a-f]{24}$/i.test(part) || /^\d+$/.test(part) || /^[0-9a-f-]{36}$/i.test(part) || /^id-\d+$/.test(part) ? ':id' : part))
     .join('/');
   return `${method} ${path}`;
 }

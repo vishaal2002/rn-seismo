@@ -70,7 +70,7 @@ A **visit** runs from one navigation to the next.
 | Estimated load | Without `useScreenReady`: end of the first burst of tree commits and requests followed by ≥ 1 s with nothing in flight, before the next tap. *Estimated, low confidence.* |
 | Load breakdown | [tap or focus, ready] split into non-overlapping time, by priority: React rendering, blocked JS, waiting for network, nothing measured. The parts add up to the whole. |
 | Slowest render | Largest screen-tree `actualDuration`. |
-| Render time | Sum of screen-tree `actualDuration`. |
+| Render time | Sum of screen-tree `actualDuration`. *Not measured* when the recording has no renders at all, as in a release build. |
 | JS blocked time | Σ over frame gaps of 50 ms or more of (gap − one frame budget). Comparable to web Total Blocking Time. |
 | Worst freeze | Largest rAF gap. Freezes are gaps ≥ 100 ms. |
 | Freeze attribution | Share of each freeze overlapped by tree commits, reducers or traced spans (union, so overlaps are not double counted). |
@@ -151,7 +151,7 @@ The comparison also notes when the two recordings came from different devices or
 - Native frame windows include idle frames, so dropped-frame shares understate jank during interactions.
 - UI-thread stalls up to 10 s count as missed frames. The frame window is discarded when the app moves to or from the background, so time in the background is never counted as jank.
 - Requests the app cancels (unmount, AbortController) are not recorded.
-- Request time includes the network and payload transfer, not only server time. Query strings are never stored.
+- Request time includes the network and payload transfer, not only server time. Query strings are never stored, and ids in the path are stored as labels such as `id-1`, unless you set your own `redactUrl`.
 - `instrumentReducer` covers the reducer only; selectors and subscribers are not timed.
 - Debug builds and emulators are slower than release builds on real devices. Compare like with like.
 - Screen identity is the route name: two instances of the same route are one screen.
