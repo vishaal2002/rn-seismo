@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+
+- **`seismo bench`** (Android) launches the app again and again, runs your flow each time and saves one recording per launch. With `--before a.apk --after b.apk` it installs the two builds in turn and compares them at the end, so a phone that warms up or a server that slows down affects both alike. The flow is any command, such as a script with `adb` or `maestro test flow.yaml`.
+  - Rounds where the flow failed, the app crashed or nothing was recorded are left out and reported. If that happened more often to one build, it says so.
+  - Battery and heat are noted for every round in `bench.json`.
+  - `--fail-on-regression` works as in `compare`.
+
 ## 0.2.0
 
 ### Added

@@ -133,6 +133,7 @@ In the example:
 | **Hand it over** | *Copy as task* puts the evidence, the code and the check for one fix on your clipboard, for a ticket or a coding agent. |
 | **Find out if it worked** | *Compare recordings* puts the prediction next to the result. A change only counts as faster or slower when it is larger than the noise between visits. |
 | **Find requests that start too late** | A request sent only after the screen has rendered makes the user wait for both. Seismo says how much sending it from the tap would give back, in release builds too. |
+| **Compare two builds properly** | `seismo bench` installs them in turn on an Android device, runs the same flow on each launch and compares the recordings. |
 | **Keep it fast** | In CI: `seismo compare before.json after.json --fail-on-regression` |
 
 ## How it works
@@ -190,6 +191,7 @@ seismo analyze recording.json     report as Markdown or JSON
 seismo compare before.json after.json [--fail-on-regression]
 seismo compare before/ after/     every recording in two folders
 seismo merge run-*.json --out all.json
+seismo bench --app com.shop --before old.apk --after new.apk --flow ./flow.sh --out runs/
 ```
 
 ## Requirements
