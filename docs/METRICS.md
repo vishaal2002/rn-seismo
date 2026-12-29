@@ -142,6 +142,10 @@ For each screen metric and endpoint present in both sessions, the comparison:
 | insufficient | Material, but fewer than 4 samples on a side |
 | unchanged | Not material |
 
+A measured load is also shown in three parts that add up to it: until the last request it waited for was sent, the wait for that answer, and from the answer to ready. They say *where* a load changed. They are not counted in the totals and never fail a comparison, because the load itself already does. Loads during which no request was both sent and answered have no parts.
+
+**Several recordings on one side** are laid end to end with a minute between them, so no measurement spans two of them, and then count as one. They must come from the same device model and build type. A signal counts as recorded only if every recording had it.
+
 The comparison also notes when the two recordings came from different devices or build types.
 
 ## Known limits

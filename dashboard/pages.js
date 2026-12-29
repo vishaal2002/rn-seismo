@@ -70,7 +70,7 @@ function prediction({screen, done, left, predictedMs, measuredMs}) {
 const VERDICT = {regressed: 'Worse', improved: 'Better', inconclusive: 'Could be noise', insufficient: 'Too few visits', unchanged: 'Same'};
 
 export function comparePage({comparison, baseline, onBaseline, onKeep, onDrop, onSample, hasReport}) {
-  const pick = el('label', {class: 'button quiet'}, icon('folder-open'), 'Open baseline', el('input', {type: 'file', accept: '.json', class: 'visually-hidden', onchange: event => onBaseline(event.target.files[0])}));
+  const pick = el('label', {class: 'button quiet'}, icon('folder-open'), 'Open baseline', el('input', {type: 'file', accept: '.json', multiple: true, class: 'visually-hidden', onchange: event => onBaseline(event.target.files)}));
   if (!comparison) {
     return el('section', {class: 'first'}, el('div', {class: 'first-body alone'}, el('div', {class: 'first-text'},
       el('h1', {}, 'Did the fix work?'),

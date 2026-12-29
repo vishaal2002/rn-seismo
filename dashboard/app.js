@@ -8,7 +8,7 @@ import {requestPanel} from './requests.js';
 import {ruler, unitFor} from './ruler.js';
 import {
   closeFile, compareSample, comparison, connect, currentBaseline, currentReport, deviceLive, dropBaseline, isRecording, keepAsBaseline,
-  live, onChange, openBaseline, openedFile, openFile, openSample, send, ui,
+  live, onChange, openBaseline, openedFile, openFiles, openSample, send, ui,
 } from './store.js';
 import {drum, loadText, sparkTrace} from './trace.js';
 
@@ -108,7 +108,7 @@ function drawBar() {
       : el('button', {type: 'button', class: `primary${recording ? ' recording' : ''}`, disabled: !connected, title: 'Record or stop (R)', onclick: () => command({command: recording ? 'stop' : 'start'})}, icon(recording ? 'stop' : 'record'), recording ? 'Stop' : 'Record'),
     fileOpen ? null : el('button', {type: 'button', class: 'ghost', disabled: !connected || live.events.length === 0, onclick: () => command({command: 'clear'})}, icon('trash'), 'Clear'),
     el('p', {class: 'status', role: 'status', 'data-state': statusState()}, statusText()),
-    el('label', {class: 'button ghost'}, icon('folder-open'), 'Open', el('input', {type: 'file', accept: '.json', class: 'visually-hidden', onchange: event => event.target.files[0] && attempt(() => openFile(event.target.files[0]))})),
+    el('label', {class: 'button ghost'}, icon('folder-open'), 'Open', el('input', {type: 'file', accept: '.json', multiple: true, class: 'visually-hidden', onchange: event => event.target.files.length && attempt(() => openFiles(event.target.files))})),
     fileOpen ? null : el('a', {class: `button ghost${live.events.length ? '' : ' off'}`, href: live.events.length ? '/session' : null, download: true}, icon('download-simple'), 'Save'),
     el('button', {type: 'button', class: 'ghost', disabled: currentReport().visits.length === 0, onclick: saveReport}, icon('copy'), 'Report'),
     el('button', {type: 'button', class: 'ghost square', 'aria-label': `Switch to ${theme() === 'dark' ? 'light' : 'dark'}`, onclick: flipTheme}, icon(theme() === 'dark' ? 'sun' : 'moon')));
@@ -300,7 +300,7 @@ function drawMain(report) {
   if (ui.page === 'compare') {
     return main.replaceChildren(comparePage({
       comparison: comparison(), baseline: currentBaseline(), hasReport: report.visits.length > 0,
-      onBaseline: input => input && attempt(() => openBaseline(input)), onKeep: () => attempt(keepAsBaseline), onDrop: () => attempt(dropBaseline),
+      onBaseline: files => files.length && attempt(() => openBaseline(files)), onKeep: () => attempt(keepAsBaseline), onDrop: () => attempt(dropBaseline),
       onSample: openedFile()?.sample === '/sample' ? () => attempt(compareSample) : null,
     }));
   }

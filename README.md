@@ -188,6 +188,8 @@ seismo serve                      dashboard and connection for the app
 seismo demo                       dashboard with a real recording
 seismo analyze recording.json     report as Markdown or JSON
 seismo compare before.json after.json [--fail-on-regression]
+seismo compare before/ after/     every recording in two folders
+seismo merge run-*.json --out all.json
 ```
 
 ## Requirements

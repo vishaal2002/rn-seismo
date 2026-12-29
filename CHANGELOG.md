@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- **Several recordings per side.** `seismo compare before/ after/` uses every recording in two folders, and `--before a.json b.json --after c.json d.json` names them. Each app launch can be its own file, so ten cold starts count as ten. `analyze` takes several too, `seismo merge` writes them to one file, and the dashboard opens several at once. Recordings from different devices or build types are refused.
+- **Where a load got faster.** Comparisons split a measured load into the time until its last request was sent, the wait for the answer, and the time from the answer to ready. A fix on either side of a noisy server now shows up on its own. These rows explain the load; they are not counted and cannot fail `--fail-on-regression`.
+
 ## 0.1.0
 
 First release on npm, and the first made after using Seismo on a large app (Bluesky). Its fix list missed the problem that mattered there; this release finds it.
