@@ -1,6 +1,6 @@
 {
   "name": "rn-seismo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Find out what makes a React Native screen slow, what each fix would give back, and whether it worked.",
   "license": "MIT",
   "repository": {

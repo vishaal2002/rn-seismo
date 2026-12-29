@@ -180,6 +180,36 @@ Without that variable the config is returned as it was. Pass `build: 'profile'` 
 - **Android** release builds block plain HTTP. Set `android:usesCleartextTraffic="true"` on `<application>` for the recording build. Phones over USB and emulators then connect by themselves, because `seismo serve` runs `adb reverse`. From Android 17, any other local address, such as your machine's Wi-Fi address, also needs the `ACCESS_LOCAL_NETWORK` permission.
 - **iPhones** need the address of your machine, because a release build does not know it: `dashboard: {host: '192.168.1.20'}`.
 
+## Comparing two builds
+
+One recording before and one after a change says little: phones warm up, servers have slow minutes, and the first launch after an install is different. `seismo bench` repeats the same flow and alternates between the builds. It needs an Android phone or emulator, and builds with `enabled: true` and `autoStart: true` (see above).
+
+```sh
+npx seismo bench --app com.example.shop \
+  --before old.apk --after new.apk \
+  --flow ./open-order.sh --runs 10 --out runs/early-request
+```
+
+Each round stops the app, installs its build (keeping the app's data), launches it, waits `--wait` seconds (5), runs the flow and saves the recording. The order is before, after, after, before, and so on.
+
+**The flow** is any command, and it fails the round when its exit code is not 0. `adb` works in it without a path and talks to the right device. `SEISMO_BUILD` and `SEISMO_ROUND` say what is running.
+
+```sh
+#!/bin/bash
+set -e
+adb shell input tap 540 800        # open the first order
+sleep 3
+adb shell input keyevent KEYCODE_BACK
+```
+
+With [Maestro](https://maestro.dev): `--flow "maestro test open-order.yaml"`. Without a flow, each round is a cold start.
+
+**What you get** in `--out`: `before/` and `after/` with a recording per round, `report.md` with the comparison, and `bench.json` with every round, why it failed if it did, and the battery and heat at its start. Rounds that failed are not compared.
+
+The comparison counts visits. If the flow opens the screen three times, ten launches give 30, but visits of one launch resemble each other, so the p-value looks a little better than it should. More `--runs` are worth more than more visits per run.
+
+Without `--before` and `--after`, it repeats the flow on the installed app and writes a report. Function names are not sampled during a bench, because reading them pauses the app.
+
 ## What it costs the app
 
 - One callback per frame, one sample every 2 seconds and one upload every 500 ms while recording. Nothing is collected while not recording.

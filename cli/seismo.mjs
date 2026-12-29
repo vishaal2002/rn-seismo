@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-import {readFile, readdir, stat, writeFile} from 'node:fs/promises';
+import {once} from 'node:events';
+import {mkdir, readFile, readdir, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {analyzeSession, compareReports, compareToMarkdown, mergeSessions, reportToMarkdown, TOOL} from '../core/index.js';
-import {DEFAULT_PORT, createPerfServer, lanAddresses, startAdbReverse} from '../server/server.mjs';
+import {androidDevice, androidDevices, platformTools, startAdbReverse} from '../server/adb.mjs';
+import {benchNotes, runBench} from '../server/bench.mjs';
+import {DEFAULT_PORT, createPerfServer, lanAddresses} from '../server/server.mjs';
 
 const USAGE = `${TOOL.name} ${TOOL.version}
 
@@ -15,6 +18,10 @@ Usage:
                 [--config file] [--fail-on-regression] [--all]
   seismo compare --before <recording...> --after <recording...> [...]
   seismo merge   <recording...> --out file
+  seismo bench   --app <application id> --out folder [--runs 10] [--flow command]
+                [--before a.apk --after b.apk] [--wait 5] [--timeout 120]
+                [--device serial] [--port 8790] [--config file]
+                [--fail-on-regression]
 
 serve     Start the dashboard. The app posts to it while you use it.
           --lan lets other machines open the dashboard (the app can always post).
@@ -23,6 +30,11 @@ analyze   Print the report for a recording.
 compare   Compare two recordings. Exits 1 with --fail-on-regression when any
           metric regressed significantly, for CI.
 merge     Join recordings of the same flow into one file.
+bench     Android. Launch the app --runs times, run --flow each time, and save
+          one recording per launch. With two builds, install them in turn
+          (A B B A ...), --runs times each, and compare them at the end.
+          --flow is any command: a script with adb, or "maestro test flow.yaml".
+          Without it, each round is a cold start and --wait seconds.
 
 A recording is a session file, or a folder: every .json file in it is used.
 Several recordings on one side count as one, so ten app launches with one
@@ -46,7 +58,7 @@ function parseArgs(argv) {
     const name = arg.slice(2);
     if (name === 'before' || name === 'after') files = flags[name];
     else if (['lan', 'no-adb', 'fail-on-regression', 'all', 'help'].includes(name)) flags[name] = true;
-    else if (['port', 'load', 'format', 'out', 'config'].includes(name)) {
+    else if (['port', 'load', 'format', 'out', 'config', 'app', 'runs', 'flow', 'wait', 'timeout', 'device'].includes(name)) {
       if (argv[index + 1] == null) throw new UsageError(`--${name} needs a value`);
       flags[name] = argv[++index];
     } else {
@@ -124,6 +136,67 @@ async function analyzeRecordings(places, opts) {
   }
 }
 
+function wholeNumber(flags, name, fallback, least) {
+  const value = flags[name] == null ? fallback : Number(flags[name]);
+  if (!Number.isInteger(value) || value < least) throw new UsageError(`--${name} must be a whole number of at least ${least}`);
+  return value;
+}
+
+async function chooseDevice(wanted) {
+  const serials = await androidDevices().catch(error => { throw new UsageError(error.message); });
+  if (wanted && !serials.includes(wanted)) throw new UsageError(`${wanted} is not connected.${serials.length ? ` Connected: ${serials.join(', ')}` : ''}`);
+  if (!wanted && serials.length !== 1) throw new UsageError(serials.length ? `Several devices are connected. Pick one with --device: ${serials.join(', ')}` : 'No Android device or emulator is connected.');
+  return wanted ?? serials[0];
+}
+
+async function bench(flags) {
+  const {app, out, flow} = flags;
+  if (!app || !out) throw new UsageError('bench needs --app and --out');
+  // It becomes part of a command that runs on the device.
+  if (!/^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/.test(app)) throw new UsageError(`"${app}" is not an application id, such as com.example.shop`);
+  const {before, after} = flags;
+  if (before.length !== after.length || before.length > 1) throw new UsageError('bench takes one build for --before and one for --after, or neither');
+  for (const build of [...before, ...after]) if (!(await stat(build).catch(() => null))?.isFile()) throw new UsageError(`Cannot read ${build}`);
+  const sides = before.length ? [{name: 'before', build: before[0]}, {name: 'after', build: after[0]}] : [{name: 'recordings', build: null}];
+  const runs = wholeNumber(flags, 'runs', 10, 1);
+  const waitMs = wholeNumber(flags, 'wait', 5, 0) * 1000;
+  const timeoutMs = wholeNumber(flags, 'timeout', 120, 1) * 1000;
+  const port = wholeNumber(flags, 'port', DEFAULT_PORT, 1);
+  const opts = await options(flags);
+  await mkdir(out, {recursive: true});
+  if ((await readdir(out)).length > 0) throw new UsageError(`${out} is not empty. Give each bench its own folder, so rounds from different days are not mixed.`);
+  const device = androidDevice(await chooseDevice(flags.device), app);
+
+  // No CPU sampling: reading a profile pauses the app that is being measured.
+  const server = createPerfServer({cpu: false});
+  server.listen(port, '0.0.0.0');
+  await Promise.race([once(server, 'listening'), once(server, 'error').then(([error]) => { throw error; })]).catch(error => {
+    throw new UsageError(error.code === 'EADDRINUSE' ? `Port ${port} is in use. Stop \`seismo serve\` first.` : error.message);
+  });
+  try {
+    await device.forward(port);
+    const env = {...process.env, PATH: `${process.env.PATH ?? ''}${path.delimiter}${platformTools()}`};
+    const rounds = await runBench({sides, runs, device, link: server.link, flow, waitMs, timeoutMs, out, env, log: line => console.error(line)});
+    for (const note of benchNotes(rounds, sides)) console.error(note);
+    const folders = sides.map(({name}) => path.join(out, name));
+    const missing = sides.find(({name}) => !rounds.some(row => row.build === name && row.ok));
+    if (missing) throw new UsageError(`No round of "${missing.name}" worked, so there is nothing to report.`);
+    if (sides.length === 1) {
+      await writeFile(path.join(out, 'report.md'), reportToMarkdown(await analyzeRecordings(folders, opts)));
+      console.log(`Report: ${path.join(out, 'report.md')}`);
+      return 0;
+    }
+    const comparison = compareReports(await analyzeRecordings([folders[0]], opts), await analyzeRecordings([folders[1]], opts));
+    const text = compareToMarkdown(comparison, {showUnchanged: flags.all});
+    await writeFile(path.join(out, 'report.md'), text);
+    process.stdout.write(text);
+    return flags['fail-on-regression'] && !comparison.passed ? 1 : 0;
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+}
+
 async function main(argv) {
   const [command, ...rest] = argv;
   if (!command || command === 'help' || command === '--help') {
@@ -132,7 +205,7 @@ async function main(argv) {
   }
   const {positional, flags} = parseArgs(rest);
   const sided = flags.before.length > 0 || flags.after.length > 0;
-  if (sided && command !== 'compare') throw new UsageError('--before and --after belong to compare');
+  if (sided && command !== 'compare' && command !== 'bench') throw new UsageError('--before and --after belong to compare and bench');
 
   if (command === 'serve' || command === 'demo') {
     const port = flags.port ? Number(flags.port) : DEFAULT_PORT;
@@ -159,6 +232,11 @@ async function main(argv) {
     const report = await analyzeRecordings(positional, await options(flags));
     await output(flags, format(flags) === 'json' ? JSON.stringify(report, null, 2) : reportToMarkdown(report));
     return 0;
+  }
+
+  if (command === 'bench') {
+    if (positional.length > 0) throw new UsageError(`bench does not take "${positional[0]}"`);
+    return bench(flags);
   }
 
   if (command === 'merge') {

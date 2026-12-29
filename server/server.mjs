@@ -7,8 +7,6 @@
 // clients only, unless started with allowLan.
 import http from 'node:http';
 import os from 'node:os';
-import path from 'node:path';
-import {execFile} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 
 import {SESSION_FORMAT, SESSION_VERSION, normalizeEvents, normalizeSession} from '../core/index.js';
@@ -272,6 +270,13 @@ export function createPerfServer({allowLan = false, loadSession = null, cpu = tr
     }
   });
 
+  /** For code in this process, such as `seismo bench`: which app is connected, its recording, and a way to control it. */
+  server.link = {
+    current: () => {return {runId: state.runId, recording: state.meta?.recording === true, receivedAt: state.meta?.receivedAt ?? 0}},
+    session: () => toSession(state),
+    command: name => { commands.push(name); },
+  };
+
   const keepAlive = setInterval(() => { for (const client of clients) client.write(': keep-alive\n\n'); }, 15_000);
   keepAlive.unref();
   server.on('close', () => {
@@ -280,32 +285,6 @@ export function createPerfServer({allowLan = false, loadSession = null, cpu = tr
     for (const client of clients) client.end();
   });
   return server;
-}
-
-/** A USB Android device reaches this machine's localhost only after `adb reverse`. */
-export function startAdbReverse(port, log = console.log) {
-  const adb = path.join(
-    process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ?? path.join(os.homedir(), os.platform() === 'darwin' ? 'Library/Android/sdk' : 'Android/Sdk'),
-    'platform-tools',
-    os.platform() === 'win32' ? 'adb.exe' : 'adb',
-  );
-  const reversed = new Set();
-  const run = () => execFile(adb, ['devices'], (error, stdout) => {
-    if (error) return;
-    for (const line of stdout.split('\n').slice(1)) {
-      const [serial, status] = line.split('\t');
-      if (status?.trim() !== 'device' || reversed.has(serial)) continue;
-      execFile(adb, ['-s', serial, 'reverse', `tcp:${port}`, `tcp:${port}`], reverseError => {
-        if (reverseError) return;
-        reversed.add(serial);
-        log(`adb reverse tcp:${port} set for ${serial}`);
-      });
-    }
-  });
-  run();
-  const timer = setInterval(run, 10_000);
-  timer.unref();
-  return () => clearInterval(timer);
 }
 
 export function lanAddresses(port) {
