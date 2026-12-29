@@ -13,7 +13,7 @@ import {maxOf, percentile, sum} from './stats.js';
 import {resolveThresholds} from './thresholds.js';
 import {attributeTransitions, buildVisits, interval, ofKind} from './visits.js';
 
-export const TOOL = {name: 'seismo', version: '0.1.0'};
+export const TOOL = {name: 'seismo', version: '0.2.0'};
 
 // Stated on every report so a reader never mistakes the numbers for more than they are.
 const LIMITS = [
@@ -87,6 +87,7 @@ export function analyzeSession(input, options = {}) {
     tool: TOOL,
     session: {
       label: session.label,
+      recordings: session.recordings ?? 1,
       createdAt: session.createdAt,
       app: session.app,
       device: session.device,

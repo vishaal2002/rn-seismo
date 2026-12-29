@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import {readFile, writeFile} from 'node:fs/promises';
+import {readFile, readdir, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {analyzeSession, compareReports, compareToMarkdown, reportToMarkdown, TOOL} from '../core/index.js';
+import {analyzeSession, compareReports, compareToMarkdown, mergeSessions, reportToMarkdown, TOOL} from '../core/index.js';
 import {DEFAULT_PORT, createPerfServer, lanAddresses, startAdbReverse} from '../server/server.mjs';
 
 const USAGE = `${TOOL.name} ${TOOL.version}
@@ -10,9 +10,11 @@ const USAGE = `${TOOL.name} ${TOOL.version}
 Usage:
   seismo serve   [--port ${DEFAULT_PORT}] [--lan] [--load session.json] [--no-adb]
   seismo demo    [--port ${DEFAULT_PORT}]
-  seismo analyze <session.json> [--format md|json] [--out file] [--config file]
-  seismo compare <before.json> <after.json> [--format md|json] [--out file]
+  seismo analyze <recording...> [--format md|json] [--out file] [--config file]
+  seismo compare <before> <after> [--format md|json] [--out file]
                 [--config file] [--fail-on-regression] [--all]
+  seismo compare --before <recording...> --after <recording...> [...]
+  seismo merge   <recording...> --out file
 
 serve     Start the dashboard. The app posts to it while you use it.
           --lan lets other machines open the dashboard (the app can always post).
@@ -20,6 +22,11 @@ demo      Open the dashboard on a real recording of the example app. No app need
 analyze   Print the report for a recording.
 compare   Compare two recordings. Exits 1 with --fail-on-regression when any
           metric regressed significantly, for CI.
+merge     Join recordings of the same flow into one file.
+
+A recording is a session file, or a folder: every .json file in it is used.
+Several recordings on one side count as one, so ten app launches with one
+cold start each are ten cold starts.
 
 --config  JSON file: {"thresholds": {"loadGoodMs": 800, ...}}. See docs/METRICS.md.
 `;
@@ -28,15 +35,17 @@ class UsageError extends Error {}
 
 function parseArgs(argv) {
   const positional = [];
-  const flags = {};
+  const flags = {before: [], after: []};
+  let files = positional;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (!arg.startsWith('--')) {
-      positional.push(arg);
+      files.push(arg);
       continue;
     }
     const name = arg.slice(2);
-    if (['lan', 'no-adb', 'fail-on-regression', 'all', 'help'].includes(name)) flags[name] = true;
+    if (name === 'before' || name === 'after') files = flags[name];
+    else if (['lan', 'no-adb', 'fail-on-regression', 'all', 'help'].includes(name)) flags[name] = true;
     else if (['port', 'load', 'format', 'out', 'config'].includes(name)) {
       if (argv[index + 1] == null) throw new UsageError(`--${name} needs a value`);
       flags[name] = argv[++index];
@@ -82,12 +91,36 @@ function format(flags) {
   return value;
 }
 
-async function analyzeFile(file, opts) {
-  const data = await readJsonFile(file);
+/** Files named directly, and those inside folders, with run-2 before run-10. */
+async function recordingFiles(places) {
+  const files = await Promise.all(places.map(async place => {
+    const info = await stat(place).catch(error => { throw new UsageError(`Cannot read ${place}: ${error.code ?? error.message}`); });
+    if (!info.isDirectory()) return [place];
+    const names = (await readdir(place)).filter(name => name.endsWith('.json')).sort((a, b) => a.localeCompare(b, 'en', {numeric: true}));
+    if (names.length === 0) throw new UsageError(`${place} has no recordings (.json files).`);
+    return names.map(name => path.join(place, name));
+  }));
+  return files.flat();
+}
+
+async function readRecordings(places) {
+  const inputs = await Promise.all((await recordingFiles(places)).map(readJsonFile));
+  if (inputs.length === 1) return inputs[0];
   try {
-    return analyzeSession(data, opts);
+    const {session, warnings} = mergeSessions(inputs, places.length === 1 ? path.basename(path.resolve(places[0])) : null);
+    for (const warning of warnings) console.error(`${places.join(' ')}: ${warning}`);
+    return session;
   } catch (error) {
-    throw new UsageError(`${file}: ${error.message}`);
+    throw new UsageError(`${places.join(' ')}: ${error.message}`);
+  }
+}
+
+async function analyzeRecordings(places, opts) {
+  const input = await readRecordings(places);
+  try {
+    return analyzeSession(input, opts);
+  } catch (error) {
+    throw new UsageError(`${places.join(' ')}: ${error.message}`);
   }
 }
 
@@ -98,6 +131,8 @@ async function main(argv) {
     return 0;
   }
   const {positional, flags} = parseArgs(rest);
+  const sided = flags.before.length > 0 || flags.after.length > 0;
+  if (sided && command !== 'compare') throw new UsageError('--before and --after belong to compare');
 
   if (command === 'serve' || command === 'demo') {
     const port = flags.port ? Number(flags.port) : DEFAULT_PORT;
@@ -120,16 +155,25 @@ async function main(argv) {
   }
 
   if (command === 'analyze') {
-    if (positional.length !== 1) throw new UsageError('analyze needs one session file');
-    const report = await analyzeFile(positional[0], await options(flags));
+    if (positional.length === 0) throw new UsageError('analyze needs a recording');
+    const report = await analyzeRecordings(positional, await options(flags));
     await output(flags, format(flags) === 'json' ? JSON.stringify(report, null, 2) : reportToMarkdown(report));
     return 0;
   }
 
+  if (command === 'merge') {
+    if (positional.length === 0 || !flags.out) throw new UsageError('merge needs recordings and --out');
+    await output(flags, JSON.stringify(await readRecordings(positional)));
+    return 0;
+  }
+
   if (command === 'compare') {
-    if (positional.length !== 2) throw new UsageError('compare needs a before and an after session file');
+    if (sided ? positional.length > 0 || !flags.before.length || !flags.after.length : positional.length !== 2) {
+      throw new UsageError('compare needs two recordings or folders, or --before <recording...> --after <recording...>');
+    }
+    const [before, after] = sided ? [flags.before, flags.after] : positional.map(place => [place]);
     const opts = await options(flags);
-    const comparison = compareReports(await analyzeFile(positional[0], opts), await analyzeFile(positional[1], opts));
+    const comparison = compareReports(await analyzeRecordings(before, opts), await analyzeRecordings(after, opts));
     await output(flags, format(flags) === 'json' ? JSON.stringify(comparison, null, 2) : compareToMarkdown(comparison, {showUnchanged: flags.all}));
     return flags['fail-on-regression'] && !comparison.passed ? 1 : 0;
   }

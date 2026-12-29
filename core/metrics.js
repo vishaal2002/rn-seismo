@@ -4,7 +4,7 @@ import {leadCall, placeLabel} from './ledger.js';
 import {SCREEN_TREE_ID} from './schema.js';
 import {maxOf, median, minOf, sum} from './stats.js';
 import {
-  interval, ofKind, overlapMs, partition, regionCommits, treeCommits, unionLength, visitEvents,
+  interval, loadPhases, ofKind, overlapMs, partition, regionCommits, treeCommits, unionLength, visitEvents,
 } from './visits.js';
 
 export const DEFAULT_REFRESH_HZ = 60;
@@ -50,6 +50,7 @@ function loadMetric(visit, events, all, t) {
       readyAt: ready.at,
       fromTap: Boolean(tap),
       breakdown: partition(all, from, ready.at),
+      phases: loadPhases(all, {from, readyAt: ready.at}),
     };
   }
 

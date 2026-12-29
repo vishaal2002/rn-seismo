@@ -18,7 +18,7 @@ const table = (header, rows) => [
 function deviceLine(session) {
   const d = session.device;
   if (!d) return 'Device: unknown';
-  return `Device: ${d.model} · ${d.platform} ${d.osVersion}${d.emulator ? ' · emulator' : ''} · ${session.build} build`;
+  return `Device: ${d.model} · ${d.platform} ${d.osVersion}${d.emulator ? ' · emulator' : ''} · ${session.build} build${session.recordings > 1 ? ` · ${session.recordings} recordings` : ''}`;
 }
 
 const withN = (summary, field = 'p50') => (summary[field] == null ? 'n/a' : `${fmtMs(summary[field])} (n=${summary.n})`);
@@ -119,6 +119,7 @@ export function compareToMarkdown(cmp, {showUnchanged = false} = {}) {
   out.push(`# Performance comparison: ${cmp.before.label ?? 'before'} → ${cmp.after.label ?? 'after'}`);
   out.push('');
   out.push(`**${cmp.passed ? '✅ No significant regressions' : `❌ ${cmp.counts.regressed} significant regression${cmp.counts.regressed === 1 ? '' : 's'}`}** · ${cmp.counts.improved} improved · ${cmp.counts.inconclusive} inconclusive · ${cmp.counts.insufficient} with too few samples`);
+  if (cmp.before.recordings > 1 || cmp.after.recordings > 1) out.push('', `Recordings: ${cmp.before.recordings} before, ${cmp.after.recordings} after.`);
   for (const note of cmp.comparable) out.push(`> ⚠️ ${note}`);
   out.push('');
   const rows = cmp.rows.filter(row => showUnchanged || row.verdict !== 'unchanged');

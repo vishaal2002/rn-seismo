@@ -1,6 +1,6 @@
 // The recording on screen, its report, and what the user has picked. Views read
 // from here and call the actions; app.js decides when to draw again.
-import {analyzeSession, compareReports, normalizeSession, SESSION_FORMAT, SESSION_VERSION} from '/core/index.js';
+import {analyzeSession, compareReports, mergeSessions, normalizeSession, SESSION_FORMAT, SESSION_VERSION} from '/core/index.js';
 
 const DEVICE_STALE_MS = 6000;
 
@@ -51,12 +51,21 @@ function load(text, name) {
   return {name: loaded.label ?? name, session: loaded, warnings};
 }
 
+/** Several files of the same flow, such as one per app launch, open as one recording. */
+async function loadFiles(files) {
+  if (files.length === 1) return load(await files[0].text(), files[0].name);
+  const name = `${files.length} recordings`;
+  const inputs = await Promise.all([...files].map(async one => JSON.parse(await one.text())));
+  const {session: loaded, warnings} = mergeSessions(inputs, name);
+  return {name, session: loaded, warnings};
+}
+
 function resetPicks() {
   Object.assign(ui, {visit: null, tree: null, fixes: new Set(), open: null});
 }
 
-export async function openFile(input) {
-  file = load(await input.text(), input.name);
+export async function openFiles(files) {
+  file = await loadFiles(files);
   resetPicks();
   invalidate();
 }
@@ -78,8 +87,8 @@ export function closeFile() {
   resetPicks();
   invalidate();
 }
-export async function openBaseline(input) {
-  const loaded = load(await input.text(), input.name);
+export async function openBaseline(files) {
+  const loaded = await loadFiles(files);
   baseline = {name: loaded.name, report: analyzeSession(loaded.session, {trusted: true})};
 }
 export function keepAsBaseline() {

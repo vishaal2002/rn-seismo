@@ -14,6 +14,8 @@ export type Device = {platform: string; osVersion: string; model: string; emulat
 export type Session = {
   format: typeof SESSION_FORMAT;
   version: typeof SESSION_VERSION;
+  /** How many recordings were joined into this one. */
+  recordings: number;
   label: string | null;
   createdAt: string | null;
   app: {name: string; version: string} | null;
@@ -75,8 +77,11 @@ export type Finding = {
   focus: {start: number; end: number; visit?: number} | null;
 };
 
+/** A load from tap or focus to ready, around the last request it waited for. The three add up to it. */
+export type LoadPhases = {beforeRequest: number; request: number; afterRequest: number};
+
 export type LoadMetric =
-  | {status: 'measured' | 'estimated' | 'held'; warm: boolean; readyMs: number; tapToReadyMs: number | null; from: number; readyAt: number; fromTap: boolean; breakdown: {render: number | null; js: number; network: number; idle: number} | null}
+  | {status: 'measured' | 'estimated' | 'held'; warm: boolean; readyMs: number; tapToReadyMs: number | null; from: number; readyAt: number; fromTap: boolean; breakdown: {render: number | null; js: number; network: number; idle: number} | null; phases?: LoadPhases | null}
   | {status: 'unobserved' | 'unmarked'};
 
 export type VisitMetrics = {
@@ -154,7 +159,8 @@ export type Experiment = {
 
 export type Report = {
   tool: {name: string; version: string};
-  session: {label: string | null; device: Device | null; build: string; events: number; durationMs: number; lost: number; [key: string]: unknown};
+  /** `recordings`: how many were joined into this one. */
+  session: {label: string | null; recordings: number; device: Device | null; build: string; events: number; durationMs: number; lost: number; [key: string]: unknown};
   thresholds: Thresholds;
   refreshHz: number;
   refreshMeasured: boolean;
@@ -180,8 +186,8 @@ export type Report = {
 export type Verdict = 'regressed' | 'improved' | 'inconclusive' | 'insufficient' | 'unchanged';
 
 export type Comparison = {
-  before: {label: string | null; createdAt: string | null; device: Device | null; build: string};
-  after: {label: string | null; createdAt: string | null; device: Device | null; build: string};
+  before: {recordings: number; label: string | null; createdAt: string | null; device: Device | null; build: string};
+  after: {recordings: number; label: string | null; createdAt: string | null; device: Device | null; build: string};
   comparable: string[];
   counts: Record<Verdict, number>;
   rows: Array<{
@@ -199,6 +205,8 @@ export type Comparison = {
     p: number | null;
     test: 'exact' | 'normal' | null;
     verdict: Verdict;
+    /** The metric this row is a part of. Such rows explain it and are left out of `counts` and `passed`. */
+    partOf?: string | null;
     samples: {before: number[]; after: number[]};
   }>;
   /** For fixes that left the list: the load time they were said to give back, and what the load actually gained. */
@@ -210,6 +218,9 @@ export type Comparison = {
 export const TOOL: {name: string; version: string};
 export function normalizeEvents(raw: unknown): {events: PerfEvent[]; rejected: number; legacyFrames: number};
 export function normalizeSession(input: unknown): {session: Session; warnings: string[]};
+/** Joins recordings of the same flow into one session. Throws when they come from different devices or builds. */
+export function mergeSessions(inputs: unknown[], label?: string | null): {session: Session; warnings: string[]};
+export function loadPhases(events: PerfEvent[], load: {from: number; readyAt: number}): LoadPhases | null;
 export function analyzeSession(input: unknown, options?: {thresholds?: Partial<Thresholds>; now?: number; trusted?: boolean}): Report;
 export function compareReports(before: Report, after: Report): Comparison;
 export function reportToMarkdown(report: Report, options?: {maxFindings?: number}): string;

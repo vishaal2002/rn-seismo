@@ -6,10 +6,17 @@ import {mannWhitney, median} from './stats.js';
 
 const MB = 1024 * 1024;
 
+const phase = (visit, name) => (visit.load.status === 'measured' && !visit.load.warm ? visit.load.phases?.[name] ?? null : null);
+
 // value(visit) returns a number or null; floor is the smallest change that matters.
+// `partOf` rows explain another row. They are shown, but neither counted nor able to fail a comparison:
+// one slow day at the server should not do that twice.
 const SCREEN_METRICS = [
   {id: 'coldLoad', label: 'Cold load (measured)', unit: 'ms', floor: 50, value: v => (v.load.status === 'measured' && !v.load.warm ? v.load.readyMs : null)},
   {id: 'tapToReady', label: 'Tap to ready', unit: 'ms', floor: 50, value: v => (v.load.status === 'measured' && !v.load.warm ? v.load.tapToReadyMs : null)},
+  {id: 'beforeRequest', label: 'Load: until its last request was sent', unit: 'ms', floor: 30, partOf: 'coldLoad', value: v => phase(v, 'beforeRequest')},
+  {id: 'inRequest', label: 'Load: waiting for that request', unit: 'ms', floor: 50, partOf: 'coldLoad', value: v => phase(v, 'request')},
+  {id: 'afterRequest', label: 'Load: from the answer to ready', unit: 'ms', floor: 30, partOf: 'coldLoad', value: v => phase(v, 'afterRequest')},
   {id: 'estimatedLoad', label: 'Load (estimated)', unit: 'ms', floor: 100, value: v => (v.load.status === 'estimated' ? v.load.readyMs : null)},
   {id: 'slowestRender', label: 'Slowest render per visit', unit: 'ms', floor: 4, value: v => v.render.maxMs},
   {id: 'renderTotal', label: 'Render time per visit', unit: 'ms', floor: 8, value: v => v.render.totalMs},
@@ -85,7 +92,7 @@ export function compareReports(before, after) {
       const a = (screensBefore.get(screen) ?? []).map(metric.value).filter(Number.isFinite);
       const b = (screensAfter.get(screen) ?? []).map(metric.value).filter(Number.isFinite);
       if (a.length === 0 && b.length === 0) continue;
-      rows.push({scope: 'screen', subject: screen, metric: metric.id, label: metric.label, unit: metric.unit, ...verdictFor(a, b, metric.floor, t)});
+      rows.push({scope: 'screen', subject: screen, metric: metric.id, label: metric.label, unit: metric.unit, partOf: metric.partOf ?? null, ...verdictFor(a, b, metric.floor, t)});
     }
   }
   const regionsBefore = regionDurations(before);
@@ -112,10 +119,10 @@ export function compareReports(before, after) {
   };
   const order = {regressed: 0, improved: 1, inconclusive: 2, insufficient: 3, unchanged: 4};
   rows.sort((x, y) => order[x.verdict] - order[y.verdict] || Math.abs(y.relative ?? 0) - Math.abs(x.relative ?? 0));
-  const counts = Object.fromEntries(Object.keys(order).map(key => [key, rows.filter(row => row.verdict === key).length]));
+  const counts = Object.fromEntries(Object.keys(order).map(key => [key, rows.filter(row => row.verdict === key && !row.partOf).length]));
   return {
-    before: {label: before.session.label, createdAt: before.session.createdAt, device: before.session.device, build: before.session.build},
-    after: {label: after.session.label, createdAt: after.session.createdAt, device: after.session.device, build: after.session.build},
+    before: {recordings: before.session.recordings, label: before.session.label, createdAt: before.session.createdAt, device: before.session.device, build: before.session.build},
+    after: {recordings: after.session.recordings, label: after.session.label, createdAt: after.session.createdAt, device: after.session.device, build: after.session.build},
     comparable: comparability(before, after),
     counts,
     rows,

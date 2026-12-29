@@ -249,6 +249,7 @@ export function normalizeSession(input) {
       format: SESSION_FORMAT,
       version: SESSION_VERSION,
       label: text(base.label) || null,
+      recordings: Number.isInteger(base.recordings) && base.recordings > 0 ? base.recordings : 1,
       createdAt: typeof base.createdAt === 'string' ? base.createdAt : null,
       app: base.app && typeof base.app === 'object' ? {name: text(base.app.name), version: text(base.app.version)} : null,
       device: base.device && typeof base.device === 'object'

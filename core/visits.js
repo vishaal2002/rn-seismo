@@ -118,6 +118,23 @@ export function visitEvents(events, visit) {
 }
 
 /**
+ * A measured load as three stretches that add up to it: until the request it
+ * waited for last was sent, until that was answered, and until the screen was
+ * ready. Server time is usually the noisiest of the three, so a fix on either
+ * side of it shows here before it shows in the total. Null when no request was
+ * both sent and answered during the load.
+ *
+ * `events` is the whole recording, not the visit: a request sent from the tap
+ * starts before the navigator names the new screen.
+ */
+export function loadPhases(events, {from, readyAt}) {
+  const last = ofKind(events, 'request').map(interval).filter(([start, end]) => start >= from && end <= readyAt + 1).sort((a, b) => a[1] - b[1]).pop();
+  if (!last) return null;
+  const [sent, answered] = last;
+  return {beforeRequest: sent - from, request: answered - sent, afterRequest: Math.max(0, readyAt - answered)};
+}
+
+/**
  * Splits [start, end] into non-overlapping time by priority: rendering, then
  * other blocked JS, then waiting for the network, then nothing measured.
  * Each millisecond is counted once, so the parts add up to the whole.
