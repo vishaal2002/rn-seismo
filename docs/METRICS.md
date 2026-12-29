@@ -34,6 +34,8 @@ Every entry under *What to fix* carries two numbers: the time per visit, and how
 | **sampled** | Time Hermes was seen inside a function (including what it called) during pauses. Sampling is roughly every 12 ms, so short functions are uncertain. | All of the function's time can leave the critical moment. Often only part of it can. |
 | **modelled** | A request that began right after another one ended, moved to the start of the visit. Only for requests with no query, id or body, because others may need the earlier answer. | Nothing in the code reads the earlier response first. The server is not slower when both arrive together. |
 
+A second kind of **modelled** entry is a request the load waited for that was sent only when the pause that opened the screen was over, with nothing else answered before it. It is moved to the tap. The wait then ends at the latest of: the end of the pause, because the screen still has to render; the answer; and any other request the load was waiting for. Loads without the pattern count as a saving of 0. It assumes the request can really leave before the render starts: several awaits in front of it can push it back behind the pause.
+
 *confirmed by experiment* is added to a modelled entry when holding that request back made the screen ready later.
 
 Renders count as **wasted** when a component rendered although its state, contexts and prop values were the same. A function prop with a new identity counts as the same value. A closure can capture something different, so check that before memoizing.

@@ -9,6 +9,14 @@ import {interval, ofKind, overlapMs} from './visits.js';
 const INDEPENDENT = new Set(['mount', 'state', 'context']);
 const AVOIDABLE = new Set(['parent', 'unstable', 'unstable-context']);
 
+/** Components of React Native itself that profiles name. A recording without Metro has no source positions to tell them by. */
+const REACT_NATIVE_OWN = new Set([
+  'CellRenderer', 'VirtualizedList', 'VirtualizedListContextProvider', 'VirtualizedListCellContextProvider', 'VirtualizedSectionList', 'FlatList', 'SectionList',
+  'ScrollView', 'Pressable', 'TouchableOpacity', 'TouchableHighlight', 'TouchableWithoutFeedback', 'TextInput', 'InternalTextInput', 'Modal', 'KeyboardAvoidingView',
+  'RefreshControl', 'ActivityIndicator', 'Switch', 'StatusBar', 'AppContainer', 'LogBoxStateSubscription',
+]);
+export const isLibrary = (name, sources) => (sources[name] ? sources[name].library : REACT_NATIVE_OWN.has(name));
+
 export const fixId = (kind, name) => `${kind}:${name}`;
 
 /** Time spent in each node itself, without the nodes below it. */
@@ -59,7 +67,7 @@ function candidates(nodes, sources) {
       for (const row of node.changed) found.add(fixId('stable-context', row.key));
       continue;
     }
-    if (sources[node.name]?.library || node.compiled) continue;
+    if (isLibrary(node.name, sources) || node.compiled) continue;
     found.add(fixId(node.reason === 'parent' ? 'memo' : 'stable-props', node.name));
   }
   return found;
@@ -78,7 +86,7 @@ export function heaviest(trees, sources = {}, per = 1, limit = 8) {
     nodes.forEach((node, index) => {
       // A library component's time is charged to the component of the app that rendered it.
       let owner = index;
-      while (nodes[owner].parent >= 0 && sources[nodes[owner].name]?.library) owner = nodes[owner].parent;
+      while (nodes[owner].parent >= 0 && isLibrary(nodes[owner].name, sources)) owner = nodes[owner].parent;
       const {name} = nodes[owner];
       const row = rows.get(name) ?? {name, ms: 0, count: 0, source: sources[name] ?? null};
       row.ms += own[index] / per;
@@ -86,7 +94,7 @@ export function heaviest(trees, sources = {}, per = 1, limit = 8) {
       rows.set(name, row);
     });
   }
-  return [...rows.values()].filter(row => !row.source?.library).sort((a, b) => b.ms - a.ms).slice(0, limit);
+  return [...rows.values()].filter(row => !isLibrary(row.name, sources)).sort((a, b) => b.ms - a.ms).slice(0, limit);
 }
 
 const RESPONSE_WINDOW_MS = 80;

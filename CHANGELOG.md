@@ -1,17 +1,33 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+First release on npm, and the first made after using Seismo on a large app (Bluesky). Its fix list missed the problem that mattered there; this release finds it.
+
+### Added
+
+- **Requests that wait for the screen to render.** When a load waits for a request that was only sent once the pause that opened the screen was over, the fix list says to send it from the tap, and what that gives back. Works in release builds. On the recordings from the app where it was missed it predicts 223 ms; the fix gave 353 ms, part of which was a faster server on the day.
+- `rn-seismo/early`: import it first in a build made for recording. It makes component times readable without React DevTools and covers code that keeps its own reference to `fetch`.
+- `withSeismoProfiling` from `rn-seismo/metro`: builds a release app with React's profiling renderer when `SEISMO_PROFILE=1`.
+- Type declarations (`.d.ts`). Your TypeScript settings no longer apply to Seismo's source.
 
 ### Changed
 
 - Ids in request paths (numbers, UUIDs, DIDs, email addresses, long tokens) are stored as labels such as `id-1`, and any `user:password@` is dropped. Before, only the query string and fragment were. Set `redactUrl` to choose for yourself.
+- React Native's own components, such as `CellRenderer`, are never suggested as something to fix. Where a recording has no source positions, other components are marked *unknown, may be a library* and rank last.
+- Predictions are checked against tap-to-ready when every load began with a tap, because that is what they are worked out from. They are also checked for release builds.
 
 ### Fixed
 
+- Release builds on Android looked for the dashboard at `10.0.2.2`, which phones do not have and which Android 17 blocks on emulators. They now use `localhost`, which `seismo serve` forwards with `adb reverse`.
+- React Navigation logged an error at launch because its ref was read before the container had mounted.
 - Recordings without component data, such as those from release builds, reported a render time of 0 ms. It is now *not measured*, in comparisons and in the breakdown of a slow load.
 - Apps with stricter TypeScript settings failed their type check on `src/inputTiming.ts`.
+- The documented default of `bufferSize` was 2000. It is 4000.
 
-## 0.2.0
+## Before npm: second version
+
+Used from this repository only, numbered 0.2.0 at the time.
 
 The tool is now called **Seismo** (`rn-seismo`). It no longer asks you to mark what to measure, and it answers a different question: not what was slow, but what each fix would give back.
 
@@ -50,9 +66,9 @@ The tool is now called **Seismo** (`rn-seismo`). It no longer asks you to mark w
 
 Recordings from 0.1.0 still open. They have no component detail, so they have no fix list.
 
-## 0.1.0
+## Before npm: first version
 
-First standalone release. It replaces an earlier in-app prototype (the predecessor) whose exports and app payloads are still accepted.
+Numbered 0.1.0 at the time, and never published. First standalone version. It replaces an earlier in-app prototype (the predecessor) whose exports and app payloads are still accepted.
 
 ### Added
 

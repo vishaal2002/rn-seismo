@@ -16,6 +16,8 @@ const SAMPLED_PAUSE_MS = 50;
 const NAMED_SHARE = 0.6;
 /** A request that begins this soon after another ended was probably waiting for it. */
 const FOLLOWS_WITHIN_MS = 150;
+/** A request sent by the code that held the thread starts inside the pause, or in the same turn right after it. */
+const SENT_AFTER_PAUSE_MS = 20;
 
 const baseName = file => file?.split(/[\\/]/).pop() ?? null;
 export const placeLabel = place => (place?.file ? `${baseName(place.file)}:${place.line}` : null);
@@ -66,6 +68,8 @@ function renderRows(visits, events, sources) {
       how: needsMemo ? `${how} Then wrap it in React.memo.` : how,
       why: `${plural(row.renders, 'render')} in ${plural(row.commits, 'commit')} produced what was already on screen${row.changed.length ? ` (${row.changed.map(change => `${change.key}: new ${change.change === 'function' ? 'function' : 'object'}, same value`).join('; ')})` : ''}.`,
       savedPerVisitMs: row.savedPerVisitMs, loadPerVisitMs: row.loadPerVisitMs, worstMs: row.worstCommitMs, source: row.source, changed: row.changed,
+      // Without a source position nobody can tell the app's components from a library's. Context rows name the provider, which is never looked up.
+      ownerUnknown: row.kind !== 'stable-context' && !row.source,
     };
   });
 }
@@ -136,6 +140,46 @@ function requestRows(visits, experiments) {
 }
 
 /**
+ * The last request a load waited for, when it was only sent once the pause that
+ * opened the screen was over. Typical for a fetch in an effect or a query hook:
+ * the whole screen has to render before anything is asked of the server. Sent
+ * from the tap instead, it runs while the screen renders. The pause itself
+ * stays, so the wait cannot end before the pause does.
+ */
+function lateRequestRows(visits) {
+  const loads = visits.filter(visit => visit.load.readyAt != null && visit.load.status !== 'held' && !visit.load.warm);
+  const rows = new Map();
+  for (const visit of loads) {
+    const {from, readyAt} = visit.load;
+    const loading = visit.requests.map(request => {return {request, span: interval(request)}}).filter(row => row.span[1] <= readyAt + 1).sort((a, b) => a.span[1] - b.span[1]);
+    const last = loading.pop();
+    if (!last) continue;
+    const [sent, answered] = last.span;
+    const pause = visit.gaps.map(interval).find(([start, end]) => start <= visit.start + SENT_AFTER_PAUSE_MS && end >= visit.start && sent > start && sent <= end + SENT_AFTER_PAUSE_MS);
+    // An answer that arrived before this was sent may be what it was made from.
+    if (!pause || loading.some(row => row.span[1] <= sent)) continue;
+    const others = loading.map(row => row.span[1]);
+    const ends = Math.max(pause[1], from + last.request.durationMs, ...others);
+    const id = `early-request:${keyOf(last.request)}`;
+    const row = rows.get(id) ?? {id, key: keyOf(last.request), waits: [], savings: []};
+    row.waits.push(sent - from);
+    row.savings.push(Math.max(0, answered - ends));
+    rows.set(id, row);
+  }
+  return [...rows.values()].map(({id, key, waits, savings}) => {
+    // Loads where this request was not the one held up gain nothing.
+    const saved = median([...savings, ...new Array(loads.length - savings.length).fill(0)]);
+    return {
+      id, kind: 'request', subject: key, evidence: 'modelled',
+      title: `Send ${key} before the screen renders`,
+      how: 'Start it in the handler that opens the screen, for example by prefetching the query there, and let the screen pick up the running request. Check that it is really sent before the render: several awaits in front of it can push it behind the pause again.',
+      why: `In ${savings.length} of ${plural(loads.length, 'load')} it was sent only when the pause that opened the screen was over, ${fmtMs(median(waits))} in (median). Nothing else had been answered by then.`,
+      savedPerVisitMs: saved, loadPerVisitMs: saved, worstMs: maxOf(savings), source: null, changed: [], confirmed: false,
+    };
+  }).filter(row => row.savedPerVisitMs >= MIN_REQUEST_SAVING_MS);
+}
+
+/**
  * Everything worth fixing on one screen, most time back first. Load time leads:
  * a millisecond nobody waits for is worth less than one somebody does.
  */
@@ -145,8 +189,11 @@ export function buildLedger(visits, events, sources, experiments) {
     ...(rendered.length ? renderRows(rendered, events, sources) : []),
     ...functionRows(visits),
     ...requestRows(visits, experiments),
+    ...lateRequestRows(visits),
   ];
-  return rows.sort((a, b) => Math.max(b.savedPerVisitMs, b.loadPerVisitMs) - Math.max(a.savedPerVisitMs, a.loadPerVisitMs));
+  // Something that may not be yours to edit never ranks above something that is.
+  return rows.sort((a, b) => Number(a.ownerUnknown ?? false) - Number(b.ownerUnknown ?? false)
+    || Math.max(b.savedPerVisitMs, b.loadPerVisitMs) - Math.max(a.savedPerVisitMs, a.loadPerVisitMs));
 }
 
 /** Render time per visit that produced nothing new. */

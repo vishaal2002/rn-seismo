@@ -7,7 +7,7 @@
 
 <p align="center">
   <img alt="React Native 0.72 or newer" src="https://img.shields.io/badge/React_Native-0.72%2B-15191c?style=flat-square">
-  <img alt="Node.js 22.18 or newer" src="https://img.shields.io/badge/Node.js-22.18%2B-15191c?style=flat-square">
+  <img alt="Node.js 22.12 or newer" src="https://img.shields.io/badge/Node.js-22.12%2B-15191c?style=flat-square">
   <img alt="No runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-15191c?style=flat-square">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-c2381b?style=flat-square"></a>
 </p>
@@ -48,7 +48,7 @@ Bluesky's Android app, in a release build on a physical phone. Seismo's recordin
 |---|---|---|
 | Median | 873 ms (14 runs) | 521 ms (11 runs) |
 
-One phone and one account. Reported as [bluesky-social/social-app#12884](https://github.com/bluesky-social/social-app/issues/12884). Release builds record requests, pauses and frames but not component times, so this came from reading the recordings, not from the automatic fix list.
+One phone and one account. Reported as [bluesky-social/social-app#12884](https://github.com/bluesky-social/social-app/issues/12884). The version used at the time did not put this on its fix list; it was found by reading the recordings. It is now the first entry, with a predicted saving of 223 ms. The rule was written knowing the answer, so treat it as a regression test, not as proof for other apps.
 
 ## Try it in a minute
 
@@ -63,6 +63,10 @@ npm run demo      # then open the printed address
 There is nothing to install first.
 
 ## Set up
+
+```sh
+npm install rn-seismo && npx pod-install
+```
 
 **1. Wrap the app**
 
@@ -88,8 +92,7 @@ npx seismo serve  # http://localhost:8790
 
 Start a development build, press **Record**, use the app. Emulators and simulators connect by themselves, Android over USB through `adb reverse`, and phones on Wi-Fi through Metro's address. Release builds render your app untouched.
 
-> [!NOTE]
-> The package is not on npm yet. [docs/INTEGRATION.md](docs/INTEGRATION.md) covers installing from a folder, Expo Router and other navigators.
+[docs/INTEGRATION.md](docs/INTEGRATION.md) covers Expo Router, other navigators, and release and profiling builds.
 
 ## What you can do with it
 
@@ -192,7 +195,7 @@ seismo compare before.json after.json [--fail-on-regression]
 ## Requirements
 
 - React Native 0.72 or newer and React 18 or newer. Taps and typing need 0.83. Function names need Hermes and Metro.
-- Node.js 22.18 or newer on your machine. No runtime dependencies.
+- Node.js 22.12 or newer on your machine. No runtime dependencies.
 
 Tested with the app in `example/`, in development builds on simulators:
 
@@ -202,7 +205,7 @@ Tested with the app in `example/`, in development builds on simulators:
 | React Native CLI, Android 17 | 0.86.3 | 19.2.3 | All signals, fix list, experiments |
 | Expo SDK 58 development build, iOS 27 | 0.88.2 | 19.3.0 | All signals, fix list, experiments |
 
-All three find the same four fixes. Android added a fifth worth 3 ms. Also used in one large app, Bluesky (React Native 0.89.1, Expo 59, React 19.3.0), as a release build on an Android 14 phone, where requests, taps, pauses, frames and memory worked. Not tested yet: physical iPhones, Expo Router, Windows and Linux, and versions other than these.
+All three find the same four fixes. Android added a fifth worth 3 ms. A release build with React's profiling renderer (React Native 0.89.1, React 19.3.0, Android 17 emulator) found three of the four; the fourth is a function name, which needs a development build. Also used in one large app, Bluesky (React Native 0.89.1, Expo 59, React 19.3.0), as a release build on an Android 14 phone, where requests, taps, pauses, frames and memory worked. Not tested yet: physical iPhones, Expo Router, Windows and Linux, and versions other than these.
 
 ## More
 

@@ -1,4 +1,6 @@
 node_modules/
+types/
+*.tgz
 android/build/
 android/.gradle/
 *.log

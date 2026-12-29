@@ -6,11 +6,13 @@ Thanks for helping. This project values **accuracy over features**: a wrong diag
 
 ```sh
 node --version   # 22.18 or newer: tests import the SDK's TypeScript directly
-npm test         # node:test, no install needed
-npm run demo     # dashboard with a real recording on http://localhost:8790/?sample
+npm ci           # React, React Native types and TypeScript, for tests and the type check
+npm test
+npm run typecheck
+npm run demo     # needs no install. Dashboard with a real recording on http://localhost:8790/?sample
 ```
 
-There are no runtime dependencies to install. `npm run typecheck` needs `typescript`, `react` and `react-native` type packages, which a host app already has.
+There are no runtime dependencies.
 
 ## Working on…
 
