@@ -1,0 +1,69 @@
+# Publishes to npm when a merge to main brings a version npm does not have yet.
+# Merges that leave the version alone publish nothing.
+#
+# npm trusts this file by name (trusted publishing), so there is no token to
+# store or leak. Renaming it breaks publishing until the trust is set up again;
+# CONTRIBUTING.md says how.
+name: Publish
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{steps.check.outputs.number}}
+      unpublished: ${{steps.check.outputs.unpublished}}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: |
+          number=$(node -p "require('./package.json').version")
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "https://registry.npmjs.org/rn-seismo/$number")
+          case "$status" in
+            200) unpublished=false ;;
+            404) unpublished=true ;;
+            *) echo "npm answered $status, so it is unknown whether $number is published."; exit 1 ;;
+          esac
+          echo "rn-seismo $number, unpublished: $unpublished"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "unpublished=$unpublished" >> "$GITHUB_OUTPUT"
+
+  npm:
+    needs: version
+    if: needs.version.outputs.unpublished == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Proves to npm that this workflow is the one it trusts.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish
+
+  release:
+    needs: [version, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag the commit and publish its changelog entry
+        env:
+          GH_TOKEN: ${{github.token}}
+          VERSION: ${{needs.version.outputs.number}}
+        run: |
+          awk -v title="## $VERSION" '$0 == title {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md

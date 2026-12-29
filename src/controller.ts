@@ -1,4 +1,4 @@
-import {Platform, TurboModuleRegistry, type TurboModule} from 'react-native';
+import {TurboModuleRegistry, type TurboModule} from 'react-native';
 
 import {memoryStatus, startCollectors} from './collectors';
 import {createSourceCollector, inspectCommit, watchCommits, type SourceFrames} from './fibers';
@@ -59,7 +59,9 @@ function metroAddress(): {host: string; port: number | null} {
   } catch {
     // Fall back to the platform default below.
   }
-  return {host: Platform.OS === 'android' ? '10.0.2.2' : 'localhost', port: null};
+  // A release build has no Metro. `seismo serve` runs `adb reverse`, so localhost reaches this machine from phones and emulators.
+  // The emulator's own 10.0.2.2 does not work there: from Android 17, apps need a permission for local network addresses.
+  return {host: 'localhost', port: null};
 }
 
 function header() {

@@ -59,11 +59,15 @@ function regionDurations(report) {
 function checkPredictions(before, after, rows) {
   return before.screens.flatMap(screen => {
     const now = after.screens.find(row => row.screen === screen.screen);
-    const load = rows.find(row => row.subject === screen.screen && row.metric === 'coldLoad');
-    if (!now || load?.delta == null || !after.signals.commits) return [];
+    const metric = id => rows.find(row => row.subject === screen.screen && row.metric === id);
+    // Savings are worked out from the tap where there was one, so check them from there when every load has one.
+    const [cold, tapped] = [metric('coldLoad'), metric('tapToReady')];
+    const load = tapped && tapped.nBefore === cold?.nBefore && tapped.nAfter === cold?.nAfter ? tapped : cold;
+    if (!now || load?.delta == null) return [];
     const left = new Set(now.ledger.map(row => row.id));
-    // Without CPU samples a slow function cannot appear on the list, so its absence proves nothing.
-    const done = screen.ledger.filter(row => !left.has(row.id) && (row.kind !== 'function' || after.signals.cpu));
+    // What the second recording could not see is not on its list either, so its absence proves nothing.
+    const visible = {replayed: after.signals.commits, sampled: after.signals.cpu, modelled: true};
+    const done = screen.ledger.filter(row => !left.has(row.id) && visible[row.evidence]);
     if (done.length === 0) return [];
     const predictedMs = Math.min(load.p50Before, done.reduce((sum, row) => sum + row.loadPerVisitMs, 0));
     return [{screen: screen.screen, done: done.map(row => row.title), left: now.ledger.length, predictedMs, measuredMs: -load.delta}];

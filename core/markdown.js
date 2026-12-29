@@ -41,7 +41,7 @@ export function reportToMarkdown(report, {maxFindings = 15} = {}) {
     out.push('', `## What to fix on ${screen.screen}`, '');
     out.push(table(
       ['Fix', 'Saves per visit', 'Of which load', 'Basis', 'Where'],
-      screen.ledger.map(row => [row.title, `up to ${fmtMs(row.savedPerVisitMs)}`, fmtMs(row.loadPerVisitMs), row.evidence, placeLabel(placeOf(row)?.at) ?? '']),
+      screen.ledger.map(row => [row.title, `up to ${fmtMs(row.savedPerVisitMs)}`, fmtMs(row.loadPerVisitMs), row.evidence, row.ownerUnknown ? 'unknown, may be a library' : placeLabel(placeOf(row)?.at) ?? '']),
     ));
     for (const row of screen.ledger) out.push('', `**${row.title}** ${row.how} ${row.why}`);
   }

@@ -13,7 +13,7 @@ import {maxOf, percentile, sum} from './stats.js';
 import {resolveThresholds} from './thresholds.js';
 import {attributeTransitions, buildVisits, interval, ofKind} from './visits.js';
 
-export const TOOL = {name: 'seismo', version: '0.2.0'};
+export const TOOL = {name: 'seismo', version: '0.1.0'};
 
 // Stated on every report so a reader never mistakes the numbers for more than they are.
 const LIMITS = [

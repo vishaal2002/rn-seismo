@@ -6,11 +6,13 @@ Thanks for helping. This project values **accuracy over features**: a wrong diag
 
 ```sh
 node --version   # 22.18 or newer: tests import the SDK's TypeScript directly
-npm test         # node:test, no install needed
-npm run demo     # dashboard with a real recording on http://localhost:8790/?sample
+npm ci           # React, React Native types and TypeScript, for tests and the type check
+npm test
+npm run typecheck
+npm run demo     # needs no install. Dashboard with a real recording on http://localhost:8790/?sample
 ```
 
-There are no runtime dependencies to install. `npm run typecheck` needs `typescript`, `react` and `react-native` type packages, which a host app already has.
+There are no runtime dependencies.
 
 ## Working on…
 
@@ -49,6 +51,23 @@ There are no runtime dependencies to install. `npm run typecheck` needs `typescr
 ## Privacy
 
 Recordings contain screen names, component and prop names, request paths and file paths of the app being profiled. Do not commit recordings of a real product. The samples come from `example/`; `examples/make-sample.mjs` removes directory names.
+
+## Releasing
+
+Merging to `main` publishes to npm when `package.json` has a version npm does not have yet. Other merges publish nothing.
+
+1. Change the version in `package.json` (then `npm install --package-lock-only`) and in `core/report.js`, and give it an entry in `CHANGELOG.md`. A test checks that they agree.
+2. Merge the pull request. `.github/workflows/publish.yml` runs the tests, publishes, tags the commit and makes a GitHub release from the changelog entry.
+
+A version number can be used only once on npm, so a mistake needs a new version.
+
+There is no npm token. npm trusts that workflow file by name, which the owner of the package sets up once, with npm 11.15 or newer:
+
+```sh
+npm trust github rn-seismo --file publish.yml --repo vishaal2002/rn-seismo --allow-publish
+```
+
+npm drops the trust if nothing is published within 2 days of setting it up.
 
 ## Pull requests
 

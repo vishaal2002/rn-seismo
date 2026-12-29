@@ -18,7 +18,8 @@ let cancelled = false;
 export function attachNavigation(ref: NavigationLike): () => void {
   navigation = ref;
   const sync = () => {
-    const name = ref.getCurrentRoute()?.name;
+    // React Navigation logs an error when a ref is asked anything before its container has mounted.
+    const name = ref.isReady() ? ref.getCurrentRoute()?.name : undefined;
     if (name) setActiveScreen(name);
   };
   sync();
@@ -37,7 +38,7 @@ export function attachNavigation(ref: NavigationLike): () => void {
 }
 
 export const pilotStatus = (): PilotStatus => status;
-export const pilotAvailable = (): boolean => navigation?.canGoBack() ?? false;
+export const pilotAvailable = (): boolean => (navigation?.isReady() && navigation.canGoBack()) ?? false;
 export const cancelPilot = (): void => {
   cancelled = true;
 };

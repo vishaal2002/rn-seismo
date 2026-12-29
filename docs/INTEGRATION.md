@@ -14,16 +14,13 @@ One component is required. Everything after it is optional and adds one kind of 
 
 ## Install
 
-The package is not on npm yet. Install it from a folder:
-
-```jsonc
-// package.json
-"devDependencies": { "rn-seismo": "file:./rn-seismo" }
+```sh
+npm install rn-seismo
 ```
 
 Then `pod install` and rebuild. The native part is small and optional: without it, native frames and process memory read *Not measured* and everything else works.
 
-If Metro does not watch the folder, add it to `watchFolders` in `metro.config.js`.
+It has to be a normal dependency, not a dev dependency: your app imports it. In release builds it renders your app untouched unless you pass `enabled: true`.
 
 ## React Navigation
 
@@ -65,7 +62,7 @@ export default function Layout() {
 
 Expo Go cannot load the native part, so frames and process memory are missing there. A development build has everything.
 
-Requests made with the global `fetch` are recorded, both React Native's and the one Expo installs. A `fetch` imported from `expo/fetch`, or copied to a variable before `<Seismo>` mounts, is not.
+Requests made with the global `fetch` are recorded, both React Native's and the one Expo installs. A `fetch` imported from `expo/fetch` is not. Neither is one the app copied to a variable before `<Seismo>` mounted, unless `rn-seismo/early` was imported first (see [Release and profiling builds](#release-and-profiling-builds)).
 
 ## Another navigator
 
@@ -80,6 +77,7 @@ useScreenReady('OrderDetail', order != null && customer != null);
 - Pass the route name and the condition under which a user can do what they came for, not when the spinner shows.
 - Only the first ready of a visit counts, so a refetch is not a load.
 - Coming back to a screen that stayed mounted is a **warm** load and is kept apart.
+- A load starts at the tap or navigation, not at app launch. For launch, see App start in the dashboard (React Native 0.83+).
 - Without it, load is estimated as the end of the first burst of renders and requests followed by a quiet second. Estimates have low confidence, and experiments need the real mark.
 
 ## Naming functions
@@ -112,7 +110,7 @@ Times the reducer only. Selectors, subscribers and the render that follows are m
 | `enabled` | `__DEV__` | When false, children are rendered untouched: no view, no profiler, no patches. Read once on mount. |
 | `dashboard` | Metro's host, port 8790 | `{host, port}` of `seismo serve`, or `false` to stay on the device. |
 | `autoStart` | `false` | Record from launch, to see the first screen. |
-| `bufferSize` | `2000` | Events kept on the device until they are sent. Overwritten ones are counted as *lost*. |
+| `bufferSize` | `4000` | Events kept on the device until they are sent. Overwritten ones are counted as *lost*. |
 | `sampleIntervalMs` | `2000` | Interval for memory and native frames. |
 | `jsGapThresholdMs` | `50` | Shortest pause of the JavaScript thread that is recorded. |
 | `redactUrl` | drops query, fragment and credentials, and replaces ids in the path | `(url) => string`, applied before a URL is stored. The default keeps the host and cannot recognise plain-word usernames, such as `/users/alice`. Set this if either identifies someone. |
@@ -140,9 +138,47 @@ const json = exportSession('checkout'); // then: seismo analyze file.json
 
 Function names and source locations need the dev server, so they are missing from a recording made this way.
 
-## Release builds
+## Release and profiling builds
 
-With `enabled: true`, a release build records requests, pauses, memory, native frames, load marks and `trace()`. React keeps component timings only in development and profiling builds, and CPU sampling needs a debuggable Hermes, so the fix list is limited to requests there.
+Development builds explain a problem; release builds tell you how big it really is.
+
+| Build | Records |
+|---|---|
+| Development | Everything |
+| Release with `enabled: true` | Requests, taps, pauses, memory, native frames, load marks, `trace()`. The fix list is limited to requests. |
+| Release with React's profiling renderer | The same, plus component times and render reasons, close to release speed. No function names or source positions. |
+
+**1. Turn Seismo on for builds made to be recorded**, never for the ones you ship:
+
+```tsx
+<Seismo navigation={ref} config={{enabled: __DEV__ || RECORDING_BUILD, autoStart: true}}>
+```
+
+**2. Import `rn-seismo/early` first.** React only reports to a hook that exists before its renderer loads, and code that copies `fetch` at launch has to get the instrumented one. In Expo apps it goes after `import 'expo'`, which installs Expo's `fetch`.
+
+```js
+// index.js, before the app is imported
+if (RECORDING_BUILD) require('rn-seismo/early');
+```
+
+**3. For component times, build with the profiling renderer:**
+
+```js
+// metro.config.js
+const {withSeismoProfiling} = require('rn-seismo/metro');
+module.exports = withSeismoProfiling(config);
+```
+
+```sh
+SEISMO_PROFILE=1 npx react-native run-android --mode release
+```
+
+Without that variable the config is returned as it was. Pass `build: 'profile'` in the config, so reports say which kind it was.
+
+**4. Let the app reach your machine.**
+
+- **Android** release builds block plain HTTP. Set `android:usesCleartextTraffic="true"` on `<application>` for the recording build. Phones over USB and emulators then connect by themselves, because `seismo serve` runs `adb reverse`. From Android 17, any other local address, such as your machine's Wi-Fi address, also needs the `ACCESS_LOCAL_NETWORK` permission.
+- **iPhones** need the address of your machine, because a release build does not know it: `dashboard: {host: '192.168.1.20'}`.
 
 ## What it costs the app
 

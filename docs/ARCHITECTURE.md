@@ -89,7 +89,7 @@ Debug-build timings are noisy and rarely normal, so comparisons use the non-para
 
 ### Recorder and transport
 
-The device keeps a ring buffer (default 2000 events) and the transport drains it with a cursor every 500 ms while recording.
+The device keeps a ring buffer (default 4000 events) and the transport drains it with a cursor every 500 ms while recording.
 
 - Overwritten events are counted and reported as *lost*.
 - The JS-thread cost of packaging each upload is measured and shown, so the tool's own overhead is visible.

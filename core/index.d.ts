@@ -1,6 +1,6 @@
 // Types for the analysis engine (core/*.js). The engine is plain JavaScript so
 // it runs unchanged in Node and the browser; these declarations describe it.
-import type {PerfEvent} from '../src/types';
+import type {PerfEvent} from '../types/types';
 
 export type {PerfEvent};
 
@@ -132,6 +132,8 @@ export type LedgerRow = {
   loadPerVisitMs: number;
   worstMs: number;
   source: Sources[string] | null;
+  /** No source position was recorded, so this component may belong to a library. Such rows rank last. */
+  ownerUnknown?: boolean;
 };
 
 export type Experiment = {
